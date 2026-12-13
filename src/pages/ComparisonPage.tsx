@@ -20,45 +20,49 @@ const COMPARISON_DATA = {
   city2: {
     title: '城市2 vs 农村2',
     leftImage: '/images/城乡2_对比图.png',
-    leftDesc: '（预留描述，等之后补充）',
+    leftDesc: '其他用品及服务类城乡双双领涨（城市117.8、农村115.4），交通通信类城乡同处100以下，呈现「服务涨、交通跌」的结构性分化。',
     rightImage: '/images/城乡2_WorkBuddy对比图.png',
-    rightDesc: '（预留描述，等之后补充）',
-    insights: ['（预留结论1）', '（预留结论2）', '（预留结论3）'],
+    rightDesc: '城乡总指数全年围绕荣枯线100窄幅震荡，农村整体略低于城市，年末随食品价格回暖同步回升。',
+    insights: [
+      '其他用品及服务类城乡同步冲高：城市由2025年4月106.7升至12月117.8，累计上涨11.1个百分点；农村由年初106.1升至115.4，均为各自涨幅最大的分类，服务类成本上行是城乡共同趋势。',
+      '交通通信类是城乡唯一稳定低于100的类别：城市12月97.4且全年未曾回到荣枯线以上，农村全年在96–98区间徘徊，反映通信资费与油价下行对城乡的普遍影响。',
+      '食品烟酒类走势同频但节奏错位：城市呈V型（5月100.4→9月97.6→12月101.0），农村8月触底96.9后12月重回100上方，农村见底更早、反弹幅度更小。',
+    ],
   },
   city3: {
     title: '城市3 vs 农村3',
     leftImage: '/images/城乡3_对比图.png',
-    leftDesc: '城乡食品烟酒类均呈现明显的年中冲高回落趋势，波动剧烈。',
+    leftDesc: '城乡均以食品烟酒类为年内最大波动源：农村该类自年中高点113.5回落至年底101.0，城市同类同步走低；交通通信类城乡同处低位。',
     rightImage: '/images/城乡3_WorkBuddy对比图.png',
-    rightDesc: '总指数走势高度一致，下半年均趋于平稳。',
+    rightDesc: '城乡总指数全年走势基本同步，食品价格回落主导下半年方向，城乡差距整体收窄。',
     insights: [
-      '食品价格大幅回落：城乡食品类价格从年中高点一路下跌，是拖累总指数下行的绝对主力。',
-      '交通通信持续通缩：城乡该类价格全年维持在95-97区间，处于明显低位。',
-      '医疗保健类韧性微涨：在多数品类回落的情况下，城乡医疗保健类逆势维持在102左右。',
+      '食品烟酒类是城乡共同的最大波动源：农村该类从年中高点113.5跌至年底101.0，累计回落12.5个百分点，城市同类同步走低，是拖累总指数的首要因素。',
+      '交通通信类持续低位运行：农村该类全年维持在95–97区间，城乡均明显低于100荣枯线，反映交通与通信成本同步下行。',
+      '医疗保健类逆势微涨：在多数品类回落的情况下，农村医疗保健类稳定在102左右，刚需消费价格保持刚性，是城乡共同的「稳定项」。',
     ],
   },
   city4: {
     title: '城市4 vs 农村4',
     leftImage: '/images/城乡4_对比图.png',
-    leftDesc: '烟酒及用品类领涨，交通和通讯类出现下跌，城乡表现高度同频。',
+    leftDesc: '分类走势高度同频：烟酒及用品类城乡同步领涨（农村104.2，居各分类之首），交通和通讯类城乡均低于100。',
     rightImage: '/images/城乡4_WorkBuddy对比图.png',
-    rightDesc: '单月数据对比，城乡消费结构差异在特定年份的缩影。',
+    rightDesc: '单月截面数据对比，城乡分类排序基本一致，价差主要出现在服务与居住相关项。',
     insights: [
-      '烟酒及用品类领涨：该类指数居各类之首，显示出较强的价格上行压力。',
-      '交通和通讯类出现下跌：是唯一明显低于100荣枯线的类别，成本呈下降趋势。',
-      '居住类略微承压：城乡居住类指数均略低于100，呈平稳偏弱态势。',
+      '烟酒及用品类领涨：农村该类指数104.2居各分类之首，城市同类同样处于高位，价格上行压力在城乡表现一致。',
+      '交通和通讯类是唯一明显低于荣枯线的类别：农村98.5，城乡同步下行，交通通讯成本回落特征明确。',
+      '居住类平稳偏弱：农村居住类99.5略低于100，城市居住类同样缺乏上行动力，住房相关成本未成为涨价推手。',
     ],
   },
   city5: {
     title: '城市5 vs 农村5',
     leftImage: '/images/城乡5_对比图.png',
-    leftDesc: '农副产品波动剧烈，鲜菜类呈现过山车行情，畜肉类长期低迷。',
+    leftDesc: '食品内部剧烈分化：鲜菜类城乡均走出「暴涨—回落」过山车（城市年内最高118.1、最低84.8），畜肉类城乡长期低位。',
     rightImage: '/images/城乡5_WorkBuddy对比图.png',
-    rightDesc: '多品类农产品价格趋势对比，反映气候与供需的复杂影响。',
+    rightDesc: '城乡总指数走势高度一致，食品价格大起大落主导方向，畜肉类持续拖累城乡总指数。',
     insights: [
-      '鲜菜类呈现过山车行情：价格暴涨后快速回落，受季节和气候影响显著。',
-      '畜肉类长期处于低位：全年大部分时间低于95，持续拖累食品类总指数。',
-      '蛋类价格触底反弹：从年初低位一路飙升，涨幅惊人，反映市场供需剧烈变化。',
+      '鲜菜类呈现过山车行情：城市年内最高118.1、最低84.8，农村则从84.9冲高至118.8，季节与气候扰动是城乡食品价格最大的不稳定源。',
+      '畜肉类长期低位拖累：城市2026年5月仅93.1，农村全年多数月份低于95，城乡同步承压，是食品类指数的主要拖累项。',
+      '蛋类与粮食类形成两端对照：蛋类从农村年初86.0一路升至107.7，波动剧烈；粮食类则在98.5–99.8的极窄区间运行，城乡刚性需求支撑明显。',
     ],
   }
 } as const;
@@ -115,49 +119,49 @@ export function ComparisonPage() {
 
         <div key={selectedKey} className="animate-fade-in">
           {/* 主体展示区 */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4 items-stretch">
             {/* 左栏：各分类指数对比 */}
-            <div className="bg-white dark:bg-[#26262C] rounded-lg border border-gray-200 dark:border-[#3A3A44] shadow-sm dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] p-3 md:p-4">
-              <h2 className="flex items-center text-base md:text-lg font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
+            <div className="h-full flex flex-col bg-white dark:bg-[#26262C] rounded-lg border border-gray-200 dark:border-[#3A3A44] shadow-sm dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] p-3 md:p-4">
+              <h2 className="flex shrink-0 items-center text-base md:text-lg font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
                 <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
                 各分类指数对比
               </h2>
-              {chartError ? (
-                <div className="flex items-center justify-center py-16">
-                  <p className="text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
-                </div>
-              ) : (
-                <img
-                  src={data.leftImage}
-                  alt={`${data.title} 各分类指数城乡对比图`}
-                  className="w-full h-auto object-contain rounded"
-                  onError={() => setChartError(true)}
-                />
-              )}
-              <p className="text-sm md:text-base text-gray-600 dark:text-purple-200/70 mt-3">
+              <div className="w-full aspect-[16/10] bg-gray-100 dark:bg-[#0B1220] rounded-lg overflow-hidden">
+                {chartError ? (
+                  <p className="flex items-center justify-center w-full h-full text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
+                ) : (
+                  <img
+                    src={data.leftImage}
+                    alt={`${data.title} 各分类指数城乡对比图`}
+                    className="w-full h-full object-contain p-2"
+                    onError={() => setChartError(true)}
+                  />
+                )}
+              </div>
+              <p className="shrink-0 text-sm md:text-base text-gray-600 dark:text-purple-200/70 mt-4">
                 {data.leftDesc}
               </p>
             </div>
 
             {/* 右栏：总指数趋势对比 */}
-            <div className="bg-white dark:bg-[#26262C] rounded-lg border border-gray-200 dark:border-[#3A3A44] shadow-sm dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] p-3 md:p-4">
-              <h2 className="flex items-center text-base md:text-lg font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
+            <div className="h-full flex flex-col bg-white dark:bg-[#26262C] rounded-lg border border-gray-200 dark:border-[#3A3A44] shadow-sm dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] p-3 md:p-4">
+              <h2 className="flex shrink-0 items-center text-base md:text-lg font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
                 <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
                 总指数趋势对比
               </h2>
-              {trendError ? (
-                <div className="flex items-center justify-center py-16">
-                  <p className="text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
-                </div>
-              ) : (
-                <img
-                  src={data.rightImage}
-                  alt={`${data.title} 城乡总指数趋势对比图`}
-                  className="w-full h-auto object-contain rounded"
-                  onError={() => setTrendError(true)}
-                />
-              )}
-              <p className="text-sm md:text-base text-gray-600 dark:text-purple-200/70 mt-3">
+              <div className="w-full aspect-[16/10] bg-gray-100 dark:bg-[#0B1220] rounded-lg overflow-hidden">
+                {trendError ? (
+                  <p className="flex items-center justify-center w-full h-full text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
+                ) : (
+                  <img
+                    src={data.rightImage}
+                    alt={`${data.title} 城乡总指数趋势对比图`}
+                    className="w-full h-full object-contain p-2"
+                    onError={() => setTrendError(true)}
+                  />
+                )}
+              </div>
+              <p className="shrink-0 text-sm md:text-base text-gray-600 dark:text-purple-200/70 mt-4">
                 {data.rightDesc}
               </p>
             </div>

@@ -1,0 +1,9 @@
+- [x] 左栏卡片外层容器同时包含 `h-full` 与 `flex flex-col`
+- [x] 右栏卡片外层容器同时包含 `h-full` 与 `flex flex-col`
+- [x] 左右图片容器均为 `flex-1 flex flex-col items-center justify-center p-4`
+- [x] 左右 `<img>` 均为 `object-contain max-h-[400px] w-full rounded-lg`
+- [x] 左右描述文字均带 `mt-auto`，且视觉上与图片保持间距
+- [x] 切换 5 个对比组后，左右卡片高度一致，卡片底边对齐
+- [x] 图片等比缩放不变形，并在容器内水平垂直居中
+- [x] 构建/类型检查通过，无新增报错
+- [x] 未执行 git push（保留本地预览）
