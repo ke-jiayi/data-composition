@@ -127,20 +127,20 @@ export function ComparisonPage() {
                 <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
                 各分类指数对比
               </h2>
-              <div className="w-full aspect-[16/10] bg-[#0B1220] rounded-lg overflow-hidden flex items-center justify-center">
+              <div className="w-full flex flex-col">
                 {chartError ? (
-                  <p className="flex items-center justify-center w-full h-full text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
+                  <p className="flex items-center justify-center w-full py-16 text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
                 ) : (
                   <img
                     src={data.leftImage}
                     alt={`${data.title} 各分类指数城乡对比图`}
-                    className="max-h-full max-w-full object-contain cursor-zoom-in transition hover:brightness-110"
+                    className="w-full h-auto object-contain rounded-lg cursor-zoom-in transition hover:brightness-110"
                     onClick={() => setPreviewImage(data.leftImage)}
                     onError={() => setChartError(true)}
                   />
                 )}
               </div>
-              <p className="shrink-0 text-sm md:text-base text-gray-600 dark:text-purple-200/70 mt-4">
+              <p className="shrink-0 text-sm md:text-base text-gray-600 dark:text-purple-200/70 mt-auto pt-4">
                 {data.leftDesc}
               </p>
             </div>
@@ -151,20 +151,20 @@ export function ComparisonPage() {
                 <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
                 总指数趋势对比
               </h2>
-              <div className="w-full aspect-[16/10] bg-[#0B1220] rounded-lg overflow-hidden flex items-center justify-center">
+              <div className="w-full flex flex-col">
                 {trendError ? (
-                  <p className="flex items-center justify-center w-full h-full text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
+                  <p className="flex items-center justify-center w-full py-16 text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
                 ) : (
                   <img
                     src={data.rightImage}
                     alt={`${data.title} 城乡总指数趋势对比图`}
-                    className="max-h-full max-w-full object-contain cursor-zoom-in transition hover:brightness-110"
+                    className="w-full h-auto object-contain rounded-lg cursor-zoom-in transition hover:brightness-110"
                     onClick={() => setPreviewImage(data.rightImage)}
                     onError={() => setTrendError(true)}
                   />
                 )}
               </div>
-              <p className="shrink-0 text-sm md:text-base text-gray-600 dark:text-purple-200/70 mt-4">
+              <p className="shrink-0 text-sm md:text-base text-gray-600 dark:text-purple-200/70 mt-auto pt-4">
                 {data.rightDesc}
               </p>
             </div>

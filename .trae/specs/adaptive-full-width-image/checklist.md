@@ -1,0 +1,11 @@
+- [x] 左右图片容器均为 `w-full flex flex-col`，已无 `h-[360px]`、`aspect-[16/10]`、`items-center`、`justify-center`、`bg-*`
+- [x] 左右 `<img>` 均为 `w-full h-auto object-contain rounded-lg cursor-zoom-in transition hover:brightness-110`
+- [x] 左右 `<img>` 的 `onClick`（灯箱）与 `onError`（兜底）仍存在且变量正确
+- [x] 左右说明文字保持 `mt-auto pt-4`
+- [x] "暂无图表"占位带 `py-16`，在无固定高度容器内可见
+- [x] 卡片外层 `h-full flex flex-col` 与 Grid `items-stretch` 未被修改
+- [x] 左右卡片等高，说明文字底部对齐
+- [x] 两张图宽度一致且不再有固定高度造成的大留白
+- [x] 灯箱遮罩层未被改动
+- [x] `npm run build` 通过
+- [x] 未执行 git push
