@@ -71,6 +71,7 @@ export function ComparisonPage() {
   const [selectedKey, setSelectedKey] = useState<ComparisonKey>('city1');
   const [chartError, setChartError] = useState(false);
   const [trendError, setTrendError] = useState(false);
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
 
   const data = COMPARISON_DATA[selectedKey];
 
@@ -133,7 +134,8 @@ export function ComparisonPage() {
                   <img
                     src={data.leftImage}
                     alt={`${data.title} 各分类指数城乡对比图`}
-                    className="w-full h-full object-contain p-2"
+                    className="w-full h-full object-contain p-2 cursor-zoom-in transition hover:brightness-110"
+                    onClick={() => setPreviewImage(data.leftImage)}
                     onError={() => setChartError(true)}
                   />
                 )}
@@ -156,7 +158,8 @@ export function ComparisonPage() {
                   <img
                     src={data.rightImage}
                     alt={`${data.title} 城乡总指数趋势对比图`}
-                    className="w-full h-full object-contain p-2"
+                    className="w-full h-full object-contain p-2 cursor-zoom-in transition hover:brightness-110"
+                    onClick={() => setPreviewImage(data.rightImage)}
                     onError={() => setTrendError(true)}
                   />
                 )}
@@ -188,6 +191,20 @@ export function ComparisonPage() {
             </ul>
           </div>
         </div>
+
+        {previewImage && (
+          <div
+            className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center backdrop-blur-sm cursor-zoom-out"
+            onClick={() => setPreviewImage(null)}
+          >
+            <img
+              src={previewImage}
+              alt="全屏预览"
+              className="max-w-[90vw] max-h-[90vh] object-contain rounded-lg"
+              onClick={() => setPreviewImage(null)}
+            />
+          </div>
+        )}
       </div>
     </Layout>
   );
