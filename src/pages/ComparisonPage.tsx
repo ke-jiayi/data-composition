@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 
-type ComparisonKey = 'city1' | 'city2' | 'city3' | 'city4' | 'city5';
+type ComparisonKey = 'city1' | 'city2' | 'city4' | 'city5';
 
 const COMPARISON_DATA = {
   city1: {
@@ -27,18 +27,6 @@ const COMPARISON_DATA = {
       '其他用品及服务类城乡同步冲高：城市由2025年4月106.7升至12月117.8，累计上涨11.1个百分点；农村由年初106.1升至115.4，均为各自涨幅最大的分类，服务类成本上行是城乡共同趋势。',
       '交通通信类是城乡唯一稳定低于100的类别：城市12月97.4且全年未曾回到荣枯线以上，农村全年在96–98区间徘徊，反映通信资费与油价下行对城乡的普遍影响。',
       '食品烟酒类走势同频但节奏错位：城市呈V型（5月100.4→9月97.6→12月101.0），农村8月触底96.9后12月重回100上方，农村见底更早、反弹幅度更小。',
-    ],
-  },
-  city3: {
-    title: '城市3 vs 农村3',
-    leftImage: '/images/城乡3_对比图.png',
-    leftDesc: '城乡均以食品烟酒类为年内最大波动源：农村该类自年中高点113.5回落至年底101.0，城市同类同步走低；交通通信类城乡同处低位。',
-    rightImage: '/images/城乡3_WorkBuddy对比图.png',
-    rightDesc: '城乡总指数全年走势基本同步，食品价格回落主导下半年方向，城乡差距整体收窄。',
-    insights: [
-      '食品烟酒类是城乡共同的最大波动源：农村该类从年中高点113.5跌至年底101.0，累计回落12.5个百分点，城市同类同步走低，是拖累总指数的首要因素。',
-      '交通通信类持续低位运行：农村该类全年维持在95–97区间，城乡均明显低于100荣枯线，反映交通与通信成本同步下行。',
-      '医疗保健类逆势微涨：在多数品类回落的情况下，农村医疗保健类稳定在102左右，刚需消费价格保持刚性，是城乡共同的「稳定项」。',
     ],
   },
   city4: {
@@ -111,7 +99,6 @@ export function ComparisonPage() {
             >
               <option value="city1">城市1 vs 农村1</option>
               <option value="city2">城市2 vs 农村2</option>
-              <option value="city3">城市3 vs 农村3</option>
               <option value="city4">城市4 vs 农村4</option>
               <option value="city5">城市5 vs 农村5</option>
             </select>
