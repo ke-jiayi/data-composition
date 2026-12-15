@@ -75,7 +75,7 @@ export function ComparisonPage() {
 
   return (
     <Layout>
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-[1200px] mx-auto">
         {/* 顶部区域 */}
         <div className="flex flex-col gap-3 md:grid md:grid-cols-[auto_1fr_auto] md:items-center mb-4">
           <div className="min-w-0">
@@ -119,7 +119,7 @@ export function ComparisonPage() {
                 <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
                 各分类指数对比
               </h2>
-              <div className="w-full h-[420px] flex items-center justify-center">
+              <div className="w-full aspect-[11.5/6.2] flex items-center justify-center">
                 {chartError ? (
                   <p className="flex items-center justify-center w-full h-full text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
                 ) : (
@@ -143,7 +143,7 @@ export function ComparisonPage() {
                 <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
                 {data.rightTitle}
               </h2>
-              <div className="w-full h-[420px] flex items-center justify-center">
+              <div className="w-full aspect-[11.5/6.2] flex items-center justify-center">
                 {trendError ? (
                   <p className="flex items-center justify-center w-full h-full text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
                 ) : (

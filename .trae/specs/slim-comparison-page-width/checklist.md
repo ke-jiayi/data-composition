@@ -1,0 +1,9 @@
+- [x] 外层内容容器为 `max-w-[1200px] mx-auto`
+- [x] 左右图片容器均为 `w-full aspect-[11.5/6.2] flex items-center justify-center`
+- [x] 图片仍为 `w-full h-full object-contain`
+- [x] 卡片 `h-full flex flex-col`、Grid `items-stretch`、文字 `mt-auto pt-4` 未改动
+- [x] 页面明显变瘦，两侧出现留白
+- [x] 图片区随宽度缩小，无明显上下空白
+- [x] 数据、图片、文案、灯箱功能均未受影响
+- [x] `npm run build` 通过
+- [x] 未执行 git push
