@@ -2,17 +2,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 引入喜鹊梅花楷书 */
-@font-face {
-  font-family: 'XiQueMeiHua';
-  src: url('/fonts/XiQueMeiHua-Regular.woff2') format('woff2'),
-       url('/fonts/XiQueMeiHua-Regular.woff') format('woff'),
-       url('/fonts/XiQueMeiHua-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 @source "../**/*.{js,ts,jsx,tsx,html}";
 
 @theme {
@@ -574,7 +563,7 @@ html.light #datasets .hover\:border-cyan-400\/60:hover { border-color: #00B4D8 !
 /* --- 阴影 --- */
 html.light #datasets .shadow-\[0_0_40px_rgba\(168\,85\,247\,0\.1\)\] { box-shadow: 0 2px 8px rgba(0, 180, 216, 0.08) !important; }
 html.light #datasets .hover\:shadow-\[0_0_30px_rgba\(168\,85\,247\,0\.2\)\]:hover { box-shadow: 0 4px 12px rgba(0, 180, 216, 0.12) !important; }
-html.light #datasets .hover\:shadow-\[0_0_40px_rgba\(168\,85\,247\,0\.25\)\]:hover { box-shadow: 0 6px 16px rgba(0, 180, 216, 0.15) !important; }
+html.light #datasets .hover\:shadow-lg:hover { box-shadow: 0 4px 12px rgba(0, 180, 216, 0.12) !important; }
 
 /* --- 返回封面按钮（覆盖内联样式）--- */
 html.light #datasets a[href="/"] {

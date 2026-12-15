@@ -271,7 +271,7 @@ export function HomePage() {
           <div className="relative">
             <Link
               to="/"
-              className="absolute right-0 top-0 inline-flex items-center rounded-lg border border-purple-500/40 bg-purple-500/10 px-3.5 py-1.5 md:px-4 md:py-2 text-sm md:text-base transition-all hover:bg-purple-500/20 hover:border-purple-400/60"
+              className="absolute right-0 top-0 inline-flex items-center rounded-lg border border-purple-500/40 bg-purple-500/10 px-3.5 py-1.5 md:px-4 md:py-2 text-sm md:text-base transition-[background-color,border-color] hover:bg-purple-500/20 hover:border-purple-400/60"
               style={{ color: '#B084DC', textShadow: '0 0 6px #7B4B9E, 0 0 12px #7B4B9E, 0 0 24px rgba(123, 75, 158, 0.6)' }}
             >
               ← 返回封面
@@ -309,7 +309,7 @@ export function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-3">
           <Link
             to="/comparison"
-            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-all hover:border-cyan-400/45 hover:bg-white/[0.06]"
+            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-colors hover:border-cyan-400/45 hover:bg-white/[0.06]"
           >
             <span className="self-start rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-300">对比分析</span>
             <h3 className="mt-2.5 text-base font-semibold text-cyan-100 group-hover:text-white">城乡 CPI 对比分析</h3>
@@ -320,7 +320,7 @@ export function HomePage() {
           </Link>
           <Link
             to="/projects"
-            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-all hover:border-cyan-400/45 hover:bg-white/[0.06]"
+            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-colors hover:border-cyan-400/45 hover:bg-white/[0.06]"
           >
             <span className="self-start rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-xs text-purple-200">数据集</span>
             <h3 className="mt-2.5 text-base font-semibold text-cyan-100 group-hover:text-white">城市 / 农村 CPI 数据集</h3>
@@ -331,7 +331,7 @@ export function HomePage() {
           </Link>
           <Link
             to={featuredHref}
-            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-all hover:border-cyan-400/45 hover:bg-white/[0.06]"
+            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-colors hover:border-cyan-400/45 hover:bg-white/[0.06]"
           >
             <span className="self-start rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-3 py-1 text-xs text-fuchsia-200">数据处理</span>
             <h3 className="mt-2.5 text-base font-semibold text-cyan-100 group-hover:text-white">Python 清洗与可视化</h3>
@@ -350,7 +350,7 @@ export function HomePage() {
             <p className="text-xs md:text-sm text-purple-200/50">以下是支撑案例的原始数据集，可点开查看明细。</p>
           </div>
           {/* 主内容卡片容器 */}
-          <div className="bg-white/5 backdrop-blur-md rounded-2xl shadow-[0_0_40px_rgba(168,85,247,0.1)] border border-purple-500/20 p-2 md:p-3">
+          <div className="bg-white/5 rounded-2xl shadow-[0_0_40px_rgba(168,85,247,0.1)] border border-purple-500/20 p-2 md:p-3">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div>
                 <h2 className="text-lg font-bold text-cyan-200 flex items-center gap-2">
@@ -362,14 +362,14 @@ export function HomePage() {
               <div className="grid grid-cols-2 gap-4 w-full max-w-sm sm:ml-auto">
                 <Link
                   to="/comparison"
-                  className="w-full h-10 px-4 flex items-center justify-center text-sm font-medium whitespace-nowrap rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white hover:shadow-lg hover:shadow-purple-500/30 hover:scale-[1.02] transition-all"
+                  className="w-full h-10 px-4 flex items-center justify-center text-sm font-medium whitespace-nowrap rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white hover:shadow-lg hover:shadow-purple-500/30 hover:scale-[1.02] transition-[transform,box-shadow]"
                 >
                   <i className="ri-bar-chart-box-line mr-1"></i>对比分析
                 </Link>
                 <button
                   onClick={handleOpenCreateFolder}
                   disabled={dbLoading}
-                  className="w-full h-10 px-4 flex items-center justify-center text-sm font-medium whitespace-nowrap rounded-lg border border-cyan-400/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400/60 transition-all"
+                  className="w-full h-10 px-4 flex items-center justify-center text-sm font-medium whitespace-nowrap rounded-lg border border-cyan-400/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400/60 transition-colors"
                 >
                   <i className="ri-folder-add-line mr-1"></i>新建文件夹
                 </button>
@@ -405,7 +405,7 @@ export function HomePage() {
 
           {/* 统计卡片 */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-3 mb-3">
-            <div className="relative overflow-hidden bg-white/5 backdrop-blur-md rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-all duration-300">
+            <div className="relative overflow-hidden bg-white/5 rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300">
               <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-cyan-400 to-cyan-600" />
               <p className="text-xs text-purple-200/60 mb-1 tracking-wider">总 数 据 集</p>
               <p className="text-lg font-bold bg-gradient-to-r from-cyan-200 to-purple-200 bg-clip-text text-transparent">
@@ -413,7 +413,7 @@ export function HomePage() {
                 <span className="ml-2 text-sm font-medium text-purple-200/50">个</span>
               </p>
             </div>
-            <div className="relative overflow-hidden bg-white/5 backdrop-blur-md rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-all duration-300">
+            <div className="relative overflow-hidden bg-white/5 rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300">
               <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-purple-400 to-purple-600" />
               <p className="text-xs text-purple-200/60 mb-1 tracking-wider">总 数 据 行</p>
               <p className="text-lg font-bold bg-gradient-to-r from-cyan-200 to-purple-200 bg-clip-text text-transparent">
@@ -421,7 +421,7 @@ export function HomePage() {
                 <span className="ml-2 text-sm font-medium text-purple-200/50">行</span>
               </p>
             </div>
-            <div className="relative overflow-hidden bg-white/5 backdrop-blur-md rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-all duration-300">
+            <div className="relative overflow-hidden bg-white/5 rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300">
               <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-fuchsia-400 to-cyan-500" />
               <p className="text-xs text-purple-200/60 mb-1 tracking-wider">对 比 案 例</p>
               <p className="text-lg font-bold bg-gradient-to-r from-cyan-200 to-purple-200 bg-clip-text text-transparent">
@@ -460,7 +460,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => { setCurrentFolderId(null); setSearchQuery(''); }}
-                  className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg border border-cyan-400/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400/60 hover:shadow-[0_0_20px_rgba(34,211,238,0.25)] transition-all"
+                  className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg border border-cyan-400/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400/60 hover:shadow-[0_0_20px_rgba(34,211,238,0.25)] transition-[background-color,border-color,box-shadow]"
                 >
                   <i className="ri-arrow-go-back-line text-base" aria-hidden="true"></i>
                   返回首页
@@ -488,7 +488,7 @@ export function HomePage() {
                       e.dataTransfer.effectAllowed = 'move';
                     }}
                     onDragEnd={() => setDragOverFolderId(null)}
-                    className={`group relative flex items-center gap-3 bg-white/5 backdrop-blur-md rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/60 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer${dragOverFolderId === folder.id ? ' border-cyan-400 bg-cyan-500/10 shadow-[0_0_35px_rgba(34,211,238,0.35)] scale-[1.02]' : ''}`}
+                    className={`group relative flex items-center gap-3 bg-white/5 rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/60 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300 cursor-pointer${dragOverFolderId === folder.id ? ' border-cyan-400 bg-cyan-500/10 shadow-[0_0_35px_rgba(34,211,238,0.35)] scale-[1.02]' : ''}`}
                     onClick={() => { setCurrentFolderId(folder.id); setSearchQuery(''); }}
                     onDragOver={(e) => {
                       e.preventDefault();
@@ -571,7 +571,7 @@ export function HomePage() {
                 placeholder="搜索数据集名称或文件名..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-2 bg-white/5 border border-purple-500/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-cyan-400/50 text-gray-100 placeholder-purple-200/40 transition-all text-sm"
+                className="w-full pl-12 pr-4 py-2 bg-white/5 border border-purple-500/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-cyan-400/50 text-gray-100 placeholder-purple-200/40 transition-[border-color,box-shadow] text-sm"
               />
             </div>
           </div>
@@ -584,7 +584,7 @@ export function HomePage() {
                   <Link
                     key={dataset.id}
                     to={`/project/${dataset.id}`}
-                    className={`group relative overflow-hidden bg-gradient-to-b from-white/5 to-purple-500/5 rounded-xl border border-purple-500/20 p-2 hover:shadow-[0_0_40px_rgba(168,85,247,0.25)] hover:border-cyan-400/60 hover:-translate-y-1 transition-all duration-300 cursor-pointer ${dragOverDatasetId === dataset.id ? 'ring-2 ring-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.35)]' : ''}`}
+                    className={`group relative overflow-hidden bg-gradient-to-b from-white/5 to-purple-500/5 rounded-xl border border-purple-500/20 p-2 hover:shadow-lg hover:border-cyan-400/60 hover:-translate-y-1 transition-[transform,box-shadow,border-color] duration-300 cursor-pointer ${dragOverDatasetId === dataset.id ? 'ring-2 ring-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.35)]' : ''}`}
                     draggable
                     onDragStart={(e) => {
                       e.dataTransfer.setData('text/plain', dataset.id);
@@ -751,7 +751,7 @@ export function HomePage() {
               <button
                 onClick={handleImport}
                 disabled={isImporting || dbLoading}
-                className="px-6 py-2.5 bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-cyan-500/20 transition-all"
+                className="px-6 py-2.5 bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-cyan-500/20 transition-[box-shadow]"
               >
                 {isImporting ? '导入中...' : '导 入 第 一 个 数 据 集'}
               </button>
@@ -774,7 +774,7 @@ export function HomePage() {
 
       {/* 删除确认对话框 */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setDeleteTarget(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70" onClick={() => setDeleteTarget(null)}>
           <div className="bg-[#0f1424] rounded-xl shadow-[0_0_40px_rgba(168,85,247,0.3)] border border-purple-500/30 w-full max-w-sm mx-4 p-6" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-lg font-semibold text-cyan-200">确认删除</h3>
             <p className="mt-2 text-sm text-purple-100/80">
@@ -802,7 +802,7 @@ export function HomePage() {
 
       {/* 新建/重命名文件夹弹窗 */}
       {showFolderModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setShowFolderModal(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70" onClick={() => setShowFolderModal(false)}>
           <div
             className="bg-[#0f1424] rounded-xl shadow-[0_0_40px_rgba(168,85,247,0.3)] border border-purple-500/30 w-full max-w-sm mx-4 p-6"
             onClick={(e) => e.stopPropagation()}
@@ -842,7 +842,7 @@ export function HomePage() {
 
       {/* 删除文件夹确认弹窗 */}
       {deletingFolder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setDeletingFolder(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70" onClick={() => setDeletingFolder(null)}>
           <div
             className="bg-[#0f1424] rounded-xl shadow-[0_0_40px_rgba(168,85,247,0.3)] border border-purple-500/30 w-full max-w-sm mx-4 p-6"
             onClick={(e) => e.stopPropagation()}
