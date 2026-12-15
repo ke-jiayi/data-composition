@@ -1,0 +1,10 @@
+- [x] `city5.rightTitle` 为 `食品六类均值趋势对比`
+- [x] `city5.rightDesc` 说明了「均无总指数行」与「六类简单均值」
+- [x] 下拉菜单含「城市5 vs 农村5」
+- [x] city5 图片路径与 `public/images` 下文件名一致（两个文件均存在）
+- [x] city1 / city2 / city4 的 rightTitle / rightDesc / insights 未被修改
+- [x] 左栏标题仍为「各分类指数对比」
+- [x] 图片容器 `h-[420px]` 与 `w-full h-full object-contain` 未改动
+- [x] 卡片 `h-full flex flex-col`、文字 `mt-auto pt-4` 未改动
+- [x] `npm run build` 通过
+- [x] 未执行 git push
