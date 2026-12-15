@@ -255,7 +255,7 @@ export function WelcomePage() {
       ))}
 
       <div className="relative z-10 text-center px-4">
-        <div className="w-full h-[420px] md:h-[560px] lg:h-[440px] pointer-events-none mb-4 flex items-center justify-center overflow-hidden">
+        <div className="w-full h-[420px] md:h-[590px] lg:h-[470px] pointer-events-none mb-4 flex items-center justify-center overflow-hidden">
           <svg
             viewBox="0 0 600 200"
             className="w-full h-full max-w-full"
@@ -266,7 +266,7 @@ export function WelcomePage() {
               y="50%"
               textAnchor="middle"
               dominantBaseline="middle"
-              fontSize="85"
+              fontSize="93"
               fontWeight="bold"
               fontFamily="Inter, system-ui, 'Segoe UI', Roboto, sans-serif"
               stroke={`${colors.welcomeStroke}`}
@@ -319,10 +319,6 @@ export function WelcomePage() {
         <p className="text-sm md:text-base text-[#7B4B9E]/75 tracking-[0.3em] mb-8">
           DATA&nbsp;&nbsp;PORTFOLIO&nbsp;&nbsp;·&nbsp;&nbsp;数据作品集
         </p>
-      </div>
-
-      <div className="absolute bottom-6 text-xs text-[#7B4B9E]/50 tracking-widest">
-        © 2026 Data Portfolio · Click to enter
       </div>
 
       {/* 日夜切换拖拽条 */}

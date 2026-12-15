@@ -17,6 +17,16 @@ function formatNumber(num: number): string {
   return num.toLocaleString('zh-CN');
 }
 
+// 作品集个人信息（城市/联系方式可按需替换）
+const PROFILE = {
+  name: '柯家仪',
+  title: '数据分析 · SQL / Excel / Python',
+  jobTarget: '数据分析师',
+  city: '广州',
+  email: 'ke-jiayi@users.noreply.github.com',
+  github: 'https://github.com/ke-jiayi',
+};
+
 export function HomePage() {
   const { isLoading: dbLoading, createDataset, saveData, getAllDatasets, deleteDataset, getAllFolders, createFolder, updateFolderName, deleteFolder, updateDataset, reorderFolders, reorderDatasets } = useDB();
   const [datasets, setDatasets] = useState<Dataset[]>([]);
@@ -27,7 +37,6 @@ export function HomePage() {
   const [importSuccess, setImportSuccess] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [deleteTarget, setDeleteTarget] = useState<Dataset | null>(null);
-  const [visitCount, setVisitCount] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // 文件夹操作 state
@@ -76,30 +85,6 @@ export function HomePage() {
       loadDatasets();
     }
   }, [dbLoading, currentFolderId]);
-
-  // 记录访问量（跨设备统计：优先调用 Pages Function /api/visit；失败时 fallback localStorage）
-  useEffect(() => {
-    let settled = false;
-    const stored = localStorage.getItem('visitCount');
-    setVisitCount(stored ? parseInt(stored, 10) : 0);
-
-    fetch('/api/visit')
-      .then((r) => r.json())
-      .then((data) => {
-        if (settled || data.count == null) return;
-        settled = true;
-        setVisitCount(data.count);
-        localStorage.setItem('visitCount', String(data.count));
-      })
-      .catch(() => {
-        // 网络失败或本地开发：fallback 到 localStorage +1
-        if (settled) return;
-        settled = true;
-        const next = (stored ? parseInt(stored, 10) : 0) + 1;
-        localStorage.setItem('visitCount', String(next));
-        setVisitCount(next);
-      });
-  }, []);
 
   const loadFolders = async () => {
     try {
@@ -275,34 +260,94 @@ export function HomePage() {
     }
   };
 
+  const featuredDataset = datasets.find((d) => d.name.includes('城市1')) ?? datasets[0];
+  const featuredHref = featuredDataset ? `/project/${featuredDataset.id}` : '/projects';
+
   return (
     <Layout>
-      {/* ============ 数据集列表区域 ============ */}
+      {/* ============ 作品集首屏 ============ */}
+      <section className="max-w-6xl mx-auto mb-4">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#12151c] px-5 py-4 md:px-10 md:py-6">
+          <div className="relative">
+            <Link
+              to="/"
+              className="absolute right-0 top-0 inline-flex items-center rounded-lg border border-purple-500/40 bg-purple-500/10 px-3.5 py-1.5 md:px-4 md:py-2 text-sm md:text-base transition-all hover:bg-purple-500/20 hover:border-purple-400/60"
+              style={{ color: '#B084DC', textShadow: '0 0 6px #7B4B9E, 0 0 12px #7B4B9E, 0 0 24px rgba(123, 75, 158, 0.6)' }}
+            >
+              ← 返回封面
+            </Link>
+            <h1 className="text-2xl md:text-4xl font-bold text-white pr-32">{PROFILE.name}</h1>
+            <p className="mt-1.5 text-sm md:text-lg text-purple-100/85">{PROFILE.title}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
+              <Link
+                to="/comparison"
+                className="inline-flex h-9 md:h-10 items-center rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-4 text-sm font-medium text-cyan-200 transition-colors hover:bg-cyan-500/20"
+              >
+                直接看对比分析
+              </Link>
+              <a href={`mailto:${PROFILE.email}`} className="inline-flex h-9 md:h-10 items-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-4 text-sm text-cyan-200 transition-colors hover:bg-cyan-500/20">
+                邮箱联系
+              </a>
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 md:h-10 items-center rounded-lg border border-purple-400/30 px-4 text-sm text-purple-100/80 transition-colors hover:bg-purple-500/10"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 精选案例 ============ */}
+      <section id="cases" className="max-w-6xl mx-auto mb-4 scroll-mt-24">
+        <div className="mb-2.5">
+          <h2 className="text-lg md:text-xl font-bold text-cyan-200">精选案例</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-3">
+          <Link
+            to="/comparison"
+            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-all hover:border-cyan-400/45 hover:bg-white/[0.06]"
+          >
+            <span className="self-start rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-300">对比分析</span>
+            <h3 className="mt-2.5 text-base font-semibold text-cyan-100 group-hover:text-white">城乡 CPI 对比分析</h3>
+            <p className="mt-1.5 flex-1 text-sm font-medium text-purple-100/85">
+              城市与农村 CPI 按分类逐项对比。
+            </p>
+            <p className="mt-3 text-xs text-cyan-300/80">查看详情 →</p>
+          </Link>
+          <Link
+            to="/projects"
+            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-all hover:border-cyan-400/45 hover:bg-white/[0.06]"
+          >
+            <span className="self-start rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-xs text-purple-200">数据集</span>
+            <h3 className="mt-2.5 text-base font-semibold text-cyan-100 group-hover:text-white">城市 / 农村 CPI 数据集</h3>
+            <p className="mt-1.5 flex-1 text-sm font-medium text-purple-100/85">
+              把 10 组城乡 CPI 月度数据整理成可用长表。
+            </p>
+            <p className="mt-3 text-xs text-cyan-300/80">查看详情 →</p>
+          </Link>
+          <Link
+            to={featuredHref}
+            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-all hover:border-cyan-400/45 hover:bg-white/[0.06]"
+          >
+            <span className="self-start rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-3 py-1 text-xs text-fuchsia-200">数据处理</span>
+            <h3 className="mt-2.5 text-base font-semibold text-cyan-100 group-hover:text-white">Python 清洗与可视化</h3>
+            <p className="mt-1.5 flex-1 text-sm font-medium text-purple-100/85">
+              从原始宽表到可复现的图表脚本。
+            </p>
+            <p className="mt-3 text-xs text-cyan-300/80">查看详情 →</p>
+          </Link>
+        </div>
+      </section>
+
+      {/* ============ 数据集区域 ============ */}
       <section id="datasets">
         <div className="max-w-6xl mx-auto">
-          {/* 页面标题 */}
-          <div className="mb-3 relative">
-            <div className="absolute top-0 right-0 z-10">
-              <Link
-                to="/"
-                className="inline-flex items-center text-[19px] transition-all px-4 py-2 rounded-lg border border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 hover:border-purple-400/60"
-                style={{ color: '#B084DC', textShadow: '0 0 6px #7B4B9E, 0 0 12px #7B4B9E, 0 0 24px rgba(123, 75, 158, 0.6)' }}
-              >
-                ← 返回封面
-              </Link>
-            </div>
-            <div className="text-center">
-              <motion.h1
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="text-xl md:text-2xl font-bold text-cyan-300 drop-shadow-[0_0_15px_rgba(34,211,238,0.4)] mb-1"
-              >
-                数据作品集
-              </motion.h1>
-              <p className="text-xs md:text-sm text-purple-200/70">数据分析 · 数据可视化 · 个人作品集</p>
-              <div className="mt-2 mx-auto w-24 h-0.5 bg-gradient-to-r from-cyan-500 via-purple-500 to-sky-500 rounded-full" />
-            </div>
+          <div className="mb-2">
+            <p className="text-xs md:text-sm text-purple-200/50">以下是支撑案例的原始数据集，可点开查看明细。</p>
           </div>
           {/* 主内容卡片容器 */}
           <div className="bg-white/5 backdrop-blur-md rounded-2xl shadow-[0_0_40px_rgba(168,85,247,0.1)] border border-purple-500/20 p-2 md:p-3">
@@ -310,24 +355,17 @@ export function HomePage() {
               <div>
                 <h2 className="text-lg font-bold text-cyan-200 flex items-center gap-2">
                   <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block" />
-                  我 的 数 据 集
+                  我的数据
                 </h2>
                 <p className="mt-1 text-sm text-purple-200/60">已导入 {datasets.length} 个数据集</p>
               </div>
-              <div className="grid grid-cols-3 gap-4 w-full max-w-xl ml-auto">
+              <div className="grid grid-cols-2 gap-4 w-full max-w-sm sm:ml-auto">
                 <Link
                   to="/comparison"
                   className="w-full h-10 px-4 flex items-center justify-center text-sm font-medium whitespace-nowrap rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white hover:shadow-lg hover:shadow-purple-500/30 hover:scale-[1.02] transition-all"
                 >
                   <i className="ri-bar-chart-box-line mr-1"></i>对比分析
                 </Link>
-                <button
-                  onClick={handleImport}
-                  disabled={isImporting || dbLoading}
-                  className="w-full h-10 px-4 flex items-center justify-center text-sm font-medium whitespace-nowrap rounded-lg bg-gradient-to-r from-purple-600 to-cyan-500 text-white disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-purple-500/30 hover:scale-[1.02] transition-all"
-                >
-                  <i className="ri-upload-cloud-2-line mr-1"></i>{isImporting ? '导入中...' : '导入数据'}
-                </button>
                 <button
                   onClick={handleOpenCreateFolder}
                   disabled={dbLoading}
@@ -384,14 +422,18 @@ export function HomePage() {
               </p>
             </div>
             <div className="relative overflow-hidden bg-white/5 backdrop-blur-md rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-all duration-300">
-              <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-fuchsia-400 to-fuchsia-600" />
-              <p className="text-xs text-purple-200/60 mb-1 tracking-wider">总 访 问 量</p>
+              <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-fuchsia-400 to-cyan-500" />
+              <p className="text-xs text-purple-200/60 mb-1 tracking-wider">对 比 案 例</p>
               <p className="text-lg font-bold bg-gradient-to-r from-cyan-200 to-purple-200 bg-clip-text text-transparent">
-                {formatNumber(visitCount)}
-                <span className="ml-2 text-sm font-medium text-purple-200/50">次</span>
+                4
+                <span className="ml-2 text-sm font-medium text-purple-200/50">组</span>
               </p>
             </div>
           </div>
+
+          <p className="mb-3 text-[11px] md:text-xs leading-relaxed text-purple-200/45">
+            新建的文件夹只保存在当前浏览器。
+          </p>
 
           {/* 面包屑导航 */}
           <div className="mb-2 flex items-center gap-2 text-sm">
