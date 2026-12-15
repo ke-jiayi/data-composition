@@ -37,7 +37,7 @@ export function Layout({ children }: LayoutProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0e1a] overflow-x-hidden">
+    <div className="min-h-screen bg-[#0a0e1a] overflow-x-clip">
       {/* Header */}
       <Header onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
 
