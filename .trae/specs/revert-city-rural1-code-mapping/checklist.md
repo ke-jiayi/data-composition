@@ -1,9 +1,0 @@
-- [x] `ProjectDetailPage.tsx` 中已无 `CITY_RURAL1_CODE`
-- [x] `CODE_MAP` 中已无 `'城乡1'` 键，恢复为十项映射
-- [x] 全量检索 `CITY_RURAL1_CODE` / `城乡1` 无源码残留（仅剩 ComparisonPage 图片路径）
-- [x] `ComparisonPage.tsx` 中 `city5.rightTitle` 仍为「食品六类均值趋势对比」
-- [x] `ComparisonPage.tsx` 中 `city5.rightDesc` 仍为六类简单均值说明
-- [x] `WORKBUDDY_CODE_MAP`、`CLEANING_STEPS_MAP`、其余代码常量未变
-- [x] `npm run build` 通过
-- [x] 未执行 git push
-- [ ] `.trae/specs/add-city-rural1-code-mapping/` 已删除（Spec 模式禁止删除规格文档，需用户手动处理）

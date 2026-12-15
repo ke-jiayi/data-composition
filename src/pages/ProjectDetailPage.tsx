@@ -1916,11 +1916,11 @@ export function ProjectDetailPage() {
                 <h3 className="text-lg font-semibold text-white mb-4 text-center">图表展示区</h3>
                 <div className="flex justify-center">
                   {workbuddyImageError ? (
-                    <p className="text-base text-[#9CA3AF] py-8">暂无 WorkBuddy 图表</p>
+                    <p className="text-base text-[#9CA3AF] py-8">暂无分析图表</p>
                   ) : (
                     <img
                       src={`/images/${datasetName}_WorkBuddy图.png`}
-                      alt={`${datasetName} WorkBuddy 分析图`}
+                      alt={`${datasetName} Python 分析图`}
                       className="w-full max-h-[500px] object-contain rounded"
                       onError={() => setWorkbuddyImageError(true)}
                     />
@@ -1929,7 +1929,7 @@ export function ProjectDetailPage() {
               </div>
               {workbuddyCode && (
                 <div className="bg-[#26262C] rounded-lg border border-[#3A3A44] p-2">
-                  <h3 className="text-lg font-semibold text-white mb-4 text-center">WorkBuddy 生成的数据处理与可视化代码</h3>
+                  <h3 className="text-lg font-semibold text-white mb-4 text-center">Python 数据处理与可视化代码</h3>
                   <pre className="bg-[#1E1E24] text-[#D1D5DB] p-4 rounded-lg font-mono text-base leading-relaxed whitespace-pre overflow-x-auto max-h-[400px] overflow-y-auto">
                     {workbuddyCode}
                   </pre>

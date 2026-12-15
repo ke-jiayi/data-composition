@@ -1,8 +1,0 @@
-- [x] 新增常量 `CITY_RURAL1_CODE` 存在，且内容与 [spec.md](file:///D:/my_project/data-composition/.trae/specs/add-city-rural1-code-mapping/spec.md) 附录代码逐行一致
-- [x] 代码含 `figsize=(11.5, 6.2)`、`SHOW_TOTAL = True`、`BG, CITY_C, RURAL_C = "#0B1220", "#5EE7FF", "#A78BFA"`
-- [x] 使用 `String.raw` 模板，正则转义 `\s \d \. \D` 未被转义丢失（已脚本校验 BACKSLASH_OK）
-- [x] `CODE_MAP` 新增 `'城乡1': CITY_RURAL1_CODE,`，位于末尾
-- [x] `CODE_MAP` 其余十项映射（城市1–5 / 农村1–5）与改动前完全一致
-- [x] `WORKBUDDY_CODE_MAP`、`CLEANING_STEPS_MAP`、`DEFAULT_CONCLUSIONS` 等未被改动
-- [x] `npm run build` 通过
-- [x] 未执行 git push

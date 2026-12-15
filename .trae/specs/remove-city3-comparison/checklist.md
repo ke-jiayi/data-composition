@@ -1,9 +1,0 @@
-- [x] `ComparisonKey` 类型不再包含 `'city3'`
-- [x] `COMPARISON_DATA` 中不存在 `city3` 键
-- [x] 下拉菜单只有 4 个 option，且不含「城市3 vs 农村3」
-- [x] 默认选中 `city1`，首屏无空数据/报错
-- [x] `city1`、`city2`、`city4`、`city5` 的 title / 图片路径 / 描述 / insights 与改动前一致
-- [x] `public/images/城乡3_*.png` 未被删除（本就不存在）
-- [x] 灯箱、双栏布局、说明文字样式未被改动
-- [x] `npm run build` 通过
-- [x] 未执行 git push

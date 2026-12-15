@@ -725,7 +725,7 @@ export function HomePage() {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="mt-8 py-8 text-center text-sm text-purple-200/40 border-t border-purple-500/10"
           >
-            <p>© 2026 Data Portfolio · 用数据记录成长 · Crafted with React & Python</p>
+            <p>© 2026 Data Portfolio · 用数据记录成长 · Python 数据处理 · ECharts 可视化</p>
           </motion.div>
         </div>
       </section>

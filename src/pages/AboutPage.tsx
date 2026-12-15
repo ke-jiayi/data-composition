@@ -26,7 +26,7 @@ export function AboutPage() {
               这个网站是做什么的？
             </h2>
             <p className="text-lg text-gray-600 dark:text-purple-200/70 leading-relaxed mb-3">
-              这是我用 TraeCode 从零开始搭建的个人数据分析作品集网站。它把「数据采集 → 清洗 → 分析 → 可视化」的完整流程做成一个可交互的网页工具，方便我展示自己的数据处理能力。
+              这是我独立完成的个人数据分析作品集网站。它把「数据采集 → 清洗 → 分析 → 可视化」的完整流程做成一个可交互的网页工具，方便我展示自己的数据处理能力。
             </p>
             <p className="text-lg text-gray-600 dark:text-purple-200/70 leading-relaxed">
               目前支持 CSV / Excel 导入、数据清洗、简单分析，后续还会加入更多图表类型。
