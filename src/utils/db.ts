@@ -387,3 +387,61 @@ export async function isDBEmpty(): Promise<boolean> {
   const datasets = await db.getAll('datasets');
   return datasets.length === 0;
 }
+
+// 种子数据结构（来自 public/portfolio-seed.json）
+interface SeedData {
+  folders: Folder[];
+  datasets: Dataset[];
+  data: Array<DataRow & { datasetId: string; id: string }>;
+  cleaningLogs: CleaningLog[];
+  charts: ChartConfig[];
+}
+
+// 本地库为空时写入种子数据，失败不抛错
+export async function seedIfEmpty(): Promise<void> {
+  try {
+    const db = await initDB();
+
+    const existing = await db.getAll('datasets');
+    if (existing.length > 0) return;
+
+    const res = await fetch('/portfolio-seed.json');
+    if (!res.ok) {
+      throw new Error(`加载种子数据失败：${res.status} ${res.statusText}`);
+    }
+    const seed: SeedData = await res.json();
+
+    if (seed.folders?.length) {
+      const tx = db.transaction('folders', 'readwrite');
+      await Promise.all(seed.folders.map(folder => tx.store.put(folder)));
+      await tx.done;
+    }
+
+    if (seed.datasets?.length) {
+      const tx = db.transaction('datasets', 'readwrite');
+      await Promise.all(seed.datasets.map(dataset => tx.store.put(dataset)));
+      await tx.done;
+    }
+
+    if (seed.data?.length) {
+      const tx = db.transaction('data', 'readwrite');
+      await Promise.all(seed.data.map(row => tx.store.put(row)));
+      await tx.done;
+    }
+
+    if (seed.cleaningLogs?.length) {
+      const tx = db.transaction('cleaningLogs', 'readwrite');
+      await Promise.all(seed.cleaningLogs.map(log => tx.store.put(log)));
+      await tx.done;
+    }
+
+    if (seed.charts?.length) {
+      const tx = db.transaction('charts', 'readwrite');
+      await Promise.all(seed.charts.map(chart => tx.store.put(chart)));
+      await tx.done;
+    }
+  } catch (err) {
+    console.warn('种子数据写入失败，跳过：', err);
+    return;
+  }
+}

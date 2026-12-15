@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import 'remixicon/fonts/remixicon.css';
 import App from './App.tsx'
+import { seedIfEmpty } from './utils/db'
 
 // Initialize theme before render to prevent flash
 const storedTheme = localStorage.getItem('theme') || 'dark';
@@ -14,8 +15,13 @@ if (storedTheme === 'light') {
   document.documentElement.classList.remove('light');
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+async function bootstrap() {
+  await seedIfEmpty();
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}
+
+bootstrap();
