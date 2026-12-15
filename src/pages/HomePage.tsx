@@ -71,17 +71,10 @@ export function HomePage() {
       )
     : visibleDatasets;
 
-  // 加载数据集列表和文件夹
+  // 加载文件夹与数据集（currentFolderId 变化时重新拉取）
   useEffect(() => {
     if (!dbLoading) {
       loadFolders();
-      loadDatasets();
-    }
-  }, [dbLoading]);
-
-  // 当 currentFolderId 变化时重新加载数据集
-  useEffect(() => {
-    if (!dbLoading) {
       loadDatasets();
     }
   }, [dbLoading, currentFolderId]);

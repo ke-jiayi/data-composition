@@ -44,7 +44,7 @@ export function Layout({ children }: LayoutProps) {
       {/* Sidebar */}
       <aside
         ref={sidebarRef}
-        className={`fixed left-0 top-18 bottom-0 w-[240px] bg-[#0a0e1a]/95 backdrop-blur-md shadow-[4px_0_30px_rgba(168,85,247,0.15)] border-r border-purple-500/20 z-30 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed left-0 top-18 bottom-0 w-[240px] bg-[#0a0e1a]/95 shadow-[4px_0_30px_rgba(168,85,247,0.15)] border-r border-purple-500/20 z-30 transform transition-transform duration-300 ease-in-out ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

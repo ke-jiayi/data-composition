@@ -61,11 +61,6 @@ html.light body { background-color: #F0F4F8; color: #1A1A2E; }
     overflow-x: hidden;
   }
 
-  /* Smooth scrolling */
-  html {
-    scroll-behavior: smooth;
-  }
-
   /* Selection color */
   ::selection {
     background-color: rgba(168,85,247,0.3);
