@@ -1,0 +1,11 @@
+- [x] 左右图片容器均为 `w-full h-[320px] flex items-center justify-center`
+- [x] 容器无任何 `bg-*` 类，也无 `aspect-*`、`p-*`
+- [x] 左右 `<img>` 均为 `max-h-full max-w-full object-contain rounded-lg cursor-zoom-in transition hover:brightness-110`
+- [x] 左右 `<img>` 的 `onClick`（灯箱）与 `onError`（兜底）仍存在且变量正确
+- [x] "暂无图表"占位在 320px 容器内水平垂直居中
+- [x] 卡片外层 `h-full flex flex-col` 与 Grid `items-stretch` 未被修改
+- [x] 说明文字保持 `mt-auto pt-4`
+- [x] 浅色主题留白为白色、深色主题为 `#26262C`，无黑边/灰边
+- [x] 灯箱遮罩层未被改动
+- [x] `npm run build` 通过
+- [x] 未执行 git push

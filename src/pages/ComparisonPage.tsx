@@ -10,6 +10,7 @@ const COMPARISON_DATA = {
     leftImage: '/images/城乡1_对比图.png',
     leftDesc: '交通通信类城乡均破105，食品类均低于100，体现宏观通胀共性。',
     rightImage: '/images/城乡1_WorkBuddy对比图.png',
+    rightTitle: '总指数趋势对比',
     rightDesc: '1-5月城乡总指数走势高度一致，农村总指数略微低于城市。',
     insights: [
       '交通通信类涨幅领跑：城乡两地该类指数均突破105，说明成本上涨是普遍趋势。',
@@ -22,6 +23,7 @@ const COMPARISON_DATA = {
     leftImage: '/images/城乡2_对比图.png',
     leftDesc: '其他用品及服务类城乡双双领涨（城市117.8、农村115.4），交通通信类城乡同处100以下，呈现「服务涨、交通跌」的结构性分化。',
     rightImage: '/images/城乡2_WorkBuddy对比图.png',
+    rightTitle: '总指数趋势对比',
     rightDesc: '城乡总指数全年围绕荣枯线100窄幅震荡，农村整体略低于城市，年末随食品价格回暖同步回升。',
     insights: [
       '其他用品及服务类城乡同步冲高：城市由2025年4月106.7升至12月117.8，累计上涨11.1个百分点；农村由年初106.1升至115.4，均为各自涨幅最大的分类，服务类成本上行是城乡共同趋势。',
@@ -34,6 +36,8 @@ const COMPARISON_DATA = {
     leftImage: '/images/城乡4_对比图.png',
     leftDesc: '分类走势高度同频：烟酒及用品类城乡同步领涨（农村104.2，居各分类之首），交通和通讯类城乡均低于100。',
     rightImage: '/images/城乡4_WorkBuddy对比图.png',
+    // 城乡4 只有 2015年12月 单月截面，不是时间序列，标题不写「趋势」
+    rightTitle: '城乡总指数对比',
     rightDesc: '单月截面数据对比，城乡分类排序基本一致，价差主要出现在服务与居住相关项。',
     insights: [
       '烟酒及用品类领涨：农村该类指数104.2居各分类之首，城市同类同样处于高位，价格上行压力在城乡表现一致。',
@@ -46,6 +50,7 @@ const COMPARISON_DATA = {
     leftImage: '/images/城乡5_对比图.png',
     leftDesc: '食品内部剧烈分化：鲜菜类城乡均走出「暴涨—回落」过山车（城市年内最高118.1、最低84.8），畜肉类城乡长期低位。',
     rightImage: '/images/城乡5_WorkBuddy对比图.png',
+    rightTitle: '总指数趋势对比',
     rightDesc: '城乡总指数走势高度一致，食品价格大起大落主导方向，畜肉类持续拖累城乡总指数。',
     insights: [
       '鲜菜类呈现过山车行情：城市年内最高118.1、最低84.8，农村则从84.9冲高至118.8，季节与气候扰动是城乡食品价格最大的不稳定源。',
@@ -70,7 +75,7 @@ export function ComparisonPage() {
 
   return (
     <Layout>
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         {/* 顶部区域 */}
         <div className="flex flex-col gap-3 md:grid md:grid-cols-[auto_1fr_auto] md:items-center mb-4">
           <div className="min-w-0">
@@ -114,14 +119,14 @@ export function ComparisonPage() {
                 <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
                 各分类指数对比
               </h2>
-              <div className="w-full flex flex-col">
+              <div className="w-full h-[420px] flex items-center justify-center">
                 {chartError ? (
-                  <p className="flex items-center justify-center w-full py-16 text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
+                  <p className="flex items-center justify-center w-full h-full text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
                 ) : (
                   <img
                     src={data.leftImage}
                     alt={`${data.title} 各分类指数城乡对比图`}
-                    className="w-full h-auto object-contain rounded-lg cursor-zoom-in transition hover:brightness-110"
+                    className="w-full h-full object-contain rounded-lg cursor-zoom-in transition hover:brightness-110"
                     onClick={() => setPreviewImage(data.leftImage)}
                     onError={() => setChartError(true)}
                   />
@@ -132,20 +137,20 @@ export function ComparisonPage() {
               </p>
             </div>
 
-            {/* 右栏：总指数趋势对比 */}
+            {/* 右栏：标题随对比项切换（单月截面项不写「趋势」） */}
             <div className="h-full flex flex-col bg-white dark:bg-[#26262C] rounded-lg border border-gray-200 dark:border-[#3A3A44] shadow-sm dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] p-3 md:p-4">
               <h2 className="flex shrink-0 items-center text-base md:text-lg font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
                 <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
-                总指数趋势对比
+                {data.rightTitle}
               </h2>
-              <div className="w-full flex flex-col">
+              <div className="w-full h-[420px] flex items-center justify-center">
                 {trendError ? (
-                  <p className="flex items-center justify-center w-full py-16 text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
+                  <p className="flex items-center justify-center w-full h-full text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
                 ) : (
                   <img
                     src={data.rightImage}
-                    alt={`${data.title} 城乡总指数趋势对比图`}
-                    className="w-full h-auto object-contain rounded-lg cursor-zoom-in transition hover:brightness-110"
+                    alt={`${data.title} ${data.rightTitle}图`}
+                    className="w-full h-full object-contain rounded-lg cursor-zoom-in transition hover:brightness-110"
                     onClick={() => setPreviewImage(data.rightImage)}
                     onError={() => setTrendError(true)}
                   />
