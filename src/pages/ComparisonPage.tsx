@@ -126,6 +126,9 @@ export function ComparisonPage() {
                   <img
                     src={data.leftImage}
                     alt={`${data.title} 各分类指数城乡对比图`}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-full object-contain rounded-lg cursor-zoom-in transition hover:brightness-110"
                     onClick={() => setPreviewImage(data.leftImage)}
                     onError={() => setChartError(true)}
@@ -150,6 +153,9 @@ export function ComparisonPage() {
                   <img
                     src={data.rightImage}
                     alt={`${data.title} ${data.rightTitle}图`}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-full object-contain rounded-lg cursor-zoom-in transition hover:brightness-110"
                     onClick={() => setPreviewImage(data.rightImage)}
                     onError={() => setTrendError(true)}
@@ -192,6 +198,8 @@ export function ComparisonPage() {
             <img
               src={previewImage}
               alt="全屏预览"
+              loading="lazy"
+              decoding="async"
               className="max-w-[90vw] max-h-[90vh] object-contain rounded-lg"
               onClick={() => setPreviewImage(null)}
             />

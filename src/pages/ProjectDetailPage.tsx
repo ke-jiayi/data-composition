@@ -1921,6 +1921,8 @@ export function ProjectDetailPage() {
                     <img
                       src={`/images/${datasetName}_WorkBuddy图.png`}
                       alt={`${datasetName} Python 分析图`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full max-h-[500px] object-contain rounded"
                       onError={() => setWorkbuddyImageError(true)}
                     />
@@ -1951,6 +1953,8 @@ export function ProjectDetailPage() {
                   <img
                     src={`/images/${datasetName}_手工图.png`}
                     alt={`${datasetName} 可视化图表`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full max-h-[500px] object-contain rounded"
                     onError={() => setChartImageError(true)}
                   />
