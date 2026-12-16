@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { useTheme } from '../hooks/useTheme';
 
 export function WelcomePage() {
   const navigate = useNavigate();
-  const [showEnter, setShowEnter] = useState(false);
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const colors = {
@@ -40,11 +38,6 @@ export function WelcomePage() {
       ? 'drop-shadow(0 0 6px rgba(95,251,241,0.8))'
       : 'drop-shadow(0 0 4px rgba(0,180,216,0.6))',
   };
-
-  useEffect(() => {
-    const timer = setTimeout(() => setShowEnter(true), 1500);
-    return () => clearTimeout(timer);
-  }, []);
 
   const handleEnter = () => {
     navigate('/home');
@@ -254,7 +247,7 @@ export function WelcomePage() {
         </span>
       ))}
 
-      <div className="relative z-10 text-center px-4">
+      <div className="relative z-10 text-center px-4 pb-[160px] md:pb-[172px]">
         <div className="w-full h-[420px] md:h-[560px] lg:h-[440px] pointer-events-none mb-4 flex items-center justify-center overflow-hidden">
           <svg
             viewBox="0 0 600 200"
@@ -283,13 +276,11 @@ export function WelcomePage() {
             </text>
           </svg>
         </div>
+      </div>
 
-        <div
-          className={`transition-all duration-1000 ${
-            showEnter ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-          style={{ marginTop: '12px', marginBottom: '24px' }}
-        >
+      {/* 底部固定区：进入提示 + 分隔线 + 标语，固定在视口底部居中，不随滚动与窗口高度漂移 */}
+      <div className="fixed inset-x-0 bottom-0 z-20 flex flex-col items-center px-4 pb-[max(env(safe-area-inset-bottom),12px)]">
+        <div style={{ marginTop: '12px', marginBottom: '52px' }}>
           <p
             className="neon-enter-hint"
             style={{
