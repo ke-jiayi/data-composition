@@ -1,11 +1,29 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { HomePage, ProjectDetailPage, ProjectListPage, AboutPage, WelcomePage, ComparisonPage } from './pages';
-import { ImportModal } from './components';
+import { HomePage } from './pages/HomePage';
+import { WelcomePage } from './pages/WelcomePage';
 import { useDB } from './hooks/useDB';
 import { ImportModalProvider, useImportModal } from './contexts/ImportModalContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import type { Folder } from './utils/db';
+
+// 非首屏页面按路由懒加载（命名导出 -> default 映射），避免进入首屏 chunk
+const ProjectListPage = lazy(() =>
+  import('./pages/ProjectListPage').then((m) => ({ default: m.ProjectListPage }))
+);
+const ProjectDetailPage = lazy(() =>
+  import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ComparisonPage = lazy(() =>
+  import('./pages/ComparisonPage').then((m) => ({ default: m.ComparisonPage }))
+);
+// 导入弹窗只在点击“导入”时才使用
+const ImportModal = lazy(() =>
+  import('./components/ImportModal').then((m) => ({ default: m.ImportModal }))
+);
 
 function AppContent() {
   const { isLoading, error, createDataset, saveData, getAllFolders, createFolder } = useDB();
@@ -55,40 +73,50 @@ function AppContent() {
 
   return (
     <Router>
-      <Routes>
-        {/* 封面欢迎页 */}
-        <Route
-          path="/"
-          element={<WelcomePage />}
-        />
-        {/* 数据内容首页 */}
-        <Route
-          path="/home"
-          element={<HomePage />}
-        />
-        {/* 项目列表页 */}
-        <Route path="/projects" element={<ProjectListPage />} />
-        {/* 项目详情页 */}
-        <Route path="/project/:id" element={<ProjectDetailPage />} />
-        {/* 关于页 */}
-        <Route path="/about" element={<AboutPage />} />
-        {/* 对比分析页面 */}
-        <Route path="/comparison" element={<ComparisonPage />} />
-        {/* 其他路由重定向到首页 */}
-        <Route path="*" element={<Navigate to="/home" replace />} />
-      </Routes>
+      <Suspense
+        fallback={
+          <div className="min-h-[40vh] flex items-center justify-center text-sm text-text-muted">
+            加载中…
+          </div>
+        }
+      >
+        <Routes>
+          {/* 封面欢迎页 */}
+          <Route
+            path="/"
+            element={<WelcomePage />}
+          />
+          {/* 数据内容首页 */}
+          <Route
+            path="/home"
+            element={<HomePage />}
+          />
+          {/* 项目列表页 */}
+          <Route path="/projects" element={<ProjectListPage />} />
+          {/* 项目详情页 */}
+          <Route path="/project/:id" element={<ProjectDetailPage />} />
+          {/* 关于页 */}
+          <Route path="/about" element={<AboutPage />} />
+          {/* 对比分析页面 */}
+          <Route path="/comparison" element={<ComparisonPage />} />
+          {/* 其他路由重定向到首页 */}
+          <Route path="*" element={<Navigate to="/home" replace />} />
+        </Routes>
+      </Suspense>
 
       {/* 数据导入模态框 */}
-      <ImportModal
-        isOpen={isOpen}
-        onClose={closeModal}
-        onImportSuccess={() => closeModal()}
-        saveData={saveData}
-        createDataset={createDataset}
-        createFolder={createFolder}
-        folders={folders}
-        onFolderCreated={handleFolderCreated}
-      />
+      <Suspense fallback={null}>
+        <ImportModal
+          isOpen={isOpen}
+          onClose={closeModal}
+          onImportSuccess={() => closeModal()}
+          saveData={saveData}
+          createDataset={createDataset}
+          createFolder={createFolder}
+          folders={folders}
+          onFolderCreated={handleFolderCreated}
+        />
+      </Suspense>
     </Router>
   );
 }

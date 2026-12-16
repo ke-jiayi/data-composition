@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Layout } from '../components/Layout';
 import { useDB } from '../hooks/useDB';
-import { parseFile } from '../utils/fileParser';
 import type { Dataset, Folder } from '../utils/db';
 
 // 格式化时间戳为 YYYY-MM-DD
@@ -78,6 +77,20 @@ export function HomePage() {
       loadDatasets();
     }
   }, [dbLoading, currentFolderId]);
+
+  // 种子数据写入完成后刷新列表（事件可能早于挂载，故挂载时补查一次标记）
+  useEffect(() => {
+    const refresh = () => {
+      void loadFolders();
+      void loadDatasets();
+    };
+    const handleSeeded = () => refresh();
+    window.addEventListener('portfolio:seeded', handleSeeded);
+    if (!dbLoading && (window as unknown as { __portfolioSeeded?: boolean }).__portfolioSeeded) {
+      refresh();
+    }
+    return () => window.removeEventListener('portfolio:seeded', handleSeeded);
+  }, [dbLoading]);
 
   const loadFolders = async () => {
     try {
@@ -226,6 +239,8 @@ export function HomePage() {
     setImportSuccess(false);
 
     try {
+      // 按需加载解析器（含 xlsx），避免进入首屏包
+      const { parseFile } = await import('../utils/fileParser');
       const importData = await parseFile(file);
       const name = file.name.replace(/\.(csv|json|xlsx|xls)$/i, '');
       const dataset = await createDataset({

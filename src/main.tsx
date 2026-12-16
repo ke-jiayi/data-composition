@@ -15,13 +15,18 @@ if (storedTheme === 'light') {
   document.documentElement.classList.remove('light');
 }
 
-async function bootstrap() {
-  await seedIfEmpty();
+function bootstrap() {
+  // 先渲染首屏，种子数据不再阻塞首屏
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />
     </StrictMode>,
   )
+  // 种子数据完成后广播事件，通知页面刷新列表
+  seedIfEmpty().then(() => {
+    (window as unknown as { __portfolioSeeded?: boolean }).__portfolioSeeded = true;
+    window.dispatchEvent(new Event('portfolio:seeded'));
+  }).catch(() => {});
 }
 
 bootstrap();

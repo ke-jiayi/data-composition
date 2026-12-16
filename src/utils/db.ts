@@ -90,6 +90,13 @@ const DB_VERSION = 3;
 
 let dbInstance: IDBPDatabase<DBSchema> | null = null;
 
+// ==================== 进程内内存缓存 ====================
+// 目的：消除详情页重复进入、切换 Tab 时的重复 IndexedDB 读取。
+// 失效时机：所有写 datasets / data store 的函数在写入成功后同步更新或清除对应缓存，
+// 保证不会读到旧数据；getAllDatasets 等列表查询仍走实时读取，不受缓存影响。
+const datasetCache = new Map<string, Dataset>();
+const dataCache = new Map<string, DataRow[]>();
+
 // 初始化数据库
 export async function initDB(): Promise<IDBPDatabase<DBSchema>> {
   if (dbInstance) return dbInstance;
@@ -151,12 +158,21 @@ export async function createDataset(dataset: Omit<Dataset, 'id' | 'createdAt' | 
     updatedAt: now,
   };
   await db.put('datasets', newDataset);
+  // 写入成功后直接预热缓存
+  datasetCache.set(newDataset.id, newDataset);
   return newDataset;
 }
 
 export async function getDataset(id: string): Promise<Dataset | undefined> {
+  // 命中缓存直接返回
+  const cached = datasetCache.get(id);
+  if (cached) return cached;
+
   const db = await initDB();
-  return db.get('datasets', id);
+  const dataset = await db.get('datasets', id);
+  // 仅缓存查到的结果，未找到时不缓存 undefined
+  if (dataset) datasetCache.set(id, dataset);
+  return dataset;
 }
 
 export async function getAllDatasets(): Promise<Dataset[]> {
@@ -177,12 +193,16 @@ export async function reorderDatasets(orderedIds: string[]): Promise<void> {
     })
   );
   await tx.done;
+  // 直接改写了 order 字段，逐条失效对应 dataset 缓存（下次读取回源，拿到最新 order）
+  orderedIds.forEach(id => datasetCache.delete(id));
 }
 
 export async function updateDataset(dataset: Dataset): Promise<void> {
   const db = await initDB();
   dataset.updatedAt = Date.now();
   await db.put('datasets', dataset);
+  // 用最新对象覆盖缓存（浅拷贝，避免外部继续修改传入对象污染缓存）
+  datasetCache.set(dataset.id, { ...dataset });
 }
 
 export async function deleteDataset(id: string): Promise<void> {
@@ -190,6 +210,9 @@ export async function deleteDataset(id: string): Promise<void> {
 
   // 删除数据集
   await db.delete('datasets', id);
+  // 同时清除该数据集的元信息与数据行缓存
+  datasetCache.delete(id);
+  dataCache.delete(id);
 
   // 删除关联的数据
   const dataTx = db.transaction('data', 'readwrite');
@@ -322,15 +345,23 @@ export async function saveData(datasetId: string, data: DataRow[]): Promise<void
   }
 
   await tx.done;
+  // 数据已整体替换，清除该数据集的行缓存，避免读到旧行
+  dataCache.delete(datasetId);
 }
 
 export async function getData(datasetId: string): Promise<DataRow[]> {
+  // 命中缓存直接返回（调用方请按只读处理该数组）
+  const cached = dataCache.get(datasetId);
+  if (cached) return cached;
+
   const db = await initDB();
   const data = await db.getAllFromIndex('data', 'by-dataset', datasetId);
-  return data.map(row => {
+  const rows = data.map(row => {
     const { datasetId, id, ...dataRow } = row;
     return dataRow as DataRow;
   });
+  dataCache.set(datasetId, rows);
+  return rows;
 }
 
 // ==================== CleaningLog Operations ====================
@@ -440,6 +471,10 @@ export async function seedIfEmpty(): Promise<void> {
       await Promise.all(seed.charts.map(chart => tx.store.put(chart)));
       await tx.done;
     }
+
+    // 绕过 CRUD 直接写入了 datasets / data，统一清空缓存避免脏读
+    datasetCache.clear();
+    dataCache.clear();
   } catch (err) {
     console.warn('种子数据写入失败，跳过：', err);
     return;

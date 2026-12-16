@@ -1545,6 +1545,16 @@ export function ProjectDetailPage() {
   // 当前数据集名称，用于动态拼接图片路径
   const datasetName = dataset?.name ?? '';
 
+  // 预加载当前数据集的两张图，切 Tab 时立即显示，避免切 Tab 才开始下载
+  useEffect(() => {
+    if (!datasetName) return;
+    ['/images/' + datasetName + '_手工图.png', '/images/' + datasetName + '_WorkBuddy图.png'].forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  }, [datasetName]);
+
   // 当前数据集对应的 WorkBuddy 代码；未命中映射时为空
   const workbuddyCode = resolveWorkbuddyCode(dataset?.name);
 
@@ -1921,8 +1931,9 @@ export function ProjectDetailPage() {
                     <img
                       src={`/images/${datasetName}_WorkBuddy图.png`}
                       alt={`${datasetName} Python 分析图`}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
+                      fetchPriority="high"
                       className="w-full max-h-[500px] object-contain rounded"
                       onError={() => setWorkbuddyImageError(true)}
                     />
@@ -1953,8 +1964,9 @@ export function ProjectDetailPage() {
                   <img
                     src={`/images/${datasetName}_手工图.png`}
                     alt={`${datasetName} 可视化图表`}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
+                    fetchPriority="high"
                     className="w-full max-h-[500px] object-contain rounded"
                     onError={() => setChartImageError(true)}
                   />

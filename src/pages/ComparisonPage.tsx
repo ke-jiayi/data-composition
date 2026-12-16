@@ -110,7 +110,7 @@ export function ComparisonPage() {
           </div>
         </div>
 
-        <div key={selectedKey} className="animate-fade-in">
+        <div>
           {/* 主体展示区 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4 items-stretch">
             {/* 左栏：各分类指数对比 */}
