@@ -17,9 +17,9 @@ interface TabNavigationProps {
 const tabs: TabItem[] = [
   {
     key: 'table',
-    label: '数据表格',
+    label: '01 数据与字段',
     icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -31,9 +31,9 @@ const tabs: TabItem[] = [
   },
   {
     key: 'clean',
-    label: '数据清洗',
+    label: '02 方法与清洗',
     icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -45,9 +45,9 @@ const tabs: TabItem[] = [
   },
   {
     key: 'chart',
-    label: '可视化分析',
+    label: '03 图表',
     icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -59,9 +59,9 @@ const tabs: TabItem[] = [
   },
   {
     key: 'conclusion',
-    label: '分析结论',
+    label: '04 结论与建议',
     icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -73,9 +73,9 @@ const tabs: TabItem[] = [
   },
   {
     key: 'smart' as TabType,
-    label: 'Python 代码',
+    label: '05 AI 辅助分析',
     icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 flex-shrink-0 inline-block mr-1">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 flex-shrink-0">
         <path d="M13 2V4H15C15.5523 4 16 4.44772 16 5V6.5H17.5C19.433 6.5 21 8.067 21 10V11H22V14H21V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V14H2V11H3V10C3 8.067 4.567 6.5 6.5 6.5H8V5C8 4.44772 8.44772 4 9 4H11V2H13ZM16 11H8V15H16V11ZM7 16C6.44772 16 6 16.4477 6 17C6 17.5523 6.44772 18 7 18H11C11.5523 18 12 17.5523 12 17C12 16.4477 11.5523 16 11 16H7ZM13 16C12.4477 16 12 16.4477 12 17C12 17.5523 12.4477 18 13 18H17C17.5523 18 18 17.5523 18 17C18 16.4477 17.5523 16 17 16H13Z"></path>
       </svg>
     ),
@@ -92,18 +92,18 @@ export function TabNavigation({ activeTab, onTabChange }: TabNavigationProps) {
   };
 
   return (
-    <div className="border-b border-[#3A3A44] bg-[#1E1E24]">
-      <nav className="-mb-px flex space-x-8 px-4 md:px-6 overflow-x-auto scrollbar-hide" aria-label="Tabs">
+    <div className="border-b border-border bg-surface">
+      <nav className="-mb-px flex space-x-4 md:space-x-6 px-4 md:px-6 overflow-x-auto scrollbar-hide" aria-label="Tabs">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => handleTabClick(tab.key)}
             className={`
-              flex items-center gap-2 py-4 px-1 border-b-2 font-medium text-base whitespace-nowrap shrink-0 transition-colors
+              flex items-center gap-2 py-3.5 px-1 border-b-2 font-normal text-sm md:text-[15px] whitespace-nowrap shrink-0 transition-colors cursor-pointer
               ${
                 activeTab === tab.key
-                  ? 'border-[#6BC5E8] text-[#6BC5E8]'
-                  : 'border-transparent text-[#9CA3AF] hover:text-[#D1D5DB] hover:border-[#3A3A44]'
+                  ? 'border-accent text-accent'
+                  : 'border-transparent text-text-muted hover:text-text-secondary hover:border-border-strong'
               }
             `}
             aria-current={activeTab === tab.key ? 'page' : undefined}

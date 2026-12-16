@@ -1,39 +1,42 @@
+import { useState, useEffect } from 'react';
+
 interface HeaderProps {
   onToggleSidebar: () => void;
 }
 
 export function Header({ onToggleSidebar }: HeaderProps) {
+  const [now, setNow] = useState<Date>(() => new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const full = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const short = `${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 h-18 bg-[#0a0e1a]/95 border-b border-purple-500/30 shadow-[0_2px_20px_rgba(168,85,247,0.15)]">
+    <header className="fixed top-0 left-0 right-0 z-40 h-18 bg-bg/95 border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-full">
           <button
             onClick={onToggleSidebar}
-            className="flex items-center gap-2 text-cyan-300 hover:text-purple-400 transition-colors"
+            className="flex items-center gap-2 text-text-secondary hover:text-accent transition-colors"
             aria-label="Toggle sidebar"
           >
-            <span
-              className="text-[22px] md:text-[35px] leading-none"
-              style={{
-                fontFamily: 'XiQueMeiHua, "KaiTi", "STKaiti", cursive, serif',
-                fontWeight: 'normal',
-                color: '#6BC5E8',
-                textShadow: '0 0 8px #6BC5E8, 0 0 20px rgba(107, 197, 232, 0.3)',
-              }}
-            >
-              K
-            </span>
-            <span
-              className="text-[22px] md:text-[35px] leading-none -ml-1"
-              style={{
-                color: '#6BC5E8',
-                textShadow: '0 0 8px #6BC5E8, 0 0 20px rgba(107, 197, 232, 0.3)',
-              }}
-            >
-              .
-            </span>
-            <span className="text-[22px] md:text-[34px] font-semibold leading-none">导航</span>
+            <span className="font-mono text-lg md:text-xl leading-none text-accent">K.</span>
+            <span className="text-base md:text-lg leading-none">导航</span>
           </button>
+
+          <div className="flex items-center justify-between h-full">
+            <span className="hidden md:inline font-mono tabular-nums text-xs text-text-muted">
+              {full}
+            </span>
+            <span className="md:hidden font-mono tabular-nums text-xs text-text-muted">
+              {short}
+            </span>
+          </div>
         </div>
       </div>
     </header>

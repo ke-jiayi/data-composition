@@ -260,32 +260,31 @@ export function HomePage() {
     <Layout>
       {/* ============ 作品集首屏 ============ */}
       <section className="max-w-6xl mx-auto mb-4">
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#12151c] px-5 py-4 md:px-10 md:py-6">
+        <div className="relative overflow-hidden rounded-[2px] border border-border bg-surface px-5 py-4 md:px-10 md:py-6">
           <div className="relative">
             <Link
               to="/"
-              className="absolute right-0 top-0 inline-flex items-center rounded-lg border border-purple-500/40 bg-purple-500/10 px-3.5 py-1.5 md:px-4 md:py-2 text-sm md:text-base transition-[background-color,border-color] hover:bg-purple-500/20 hover:border-purple-400/60"
-              style={{ color: '#B084DC', textShadow: '0 0 6px #7B4B9E, 0 0 12px #7B4B9E, 0 0 24px rgba(123, 75, 158, 0.6)' }}
+              className="absolute right-0 top-0 inline-flex items-center rounded-[2px] border border-border px-3.5 py-1.5 md:px-4 md:py-2 text-sm md:text-base text-text-secondary transition-colors hover:border-border-strong hover:text-text"
             >
               ← 返回封面
             </Link>
-            <h1 className="text-2xl md:text-4xl font-bold text-white pr-32">{PROFILE.name}</h1>
-            <p className="mt-1.5 text-sm md:text-lg text-purple-100/85">{PROFILE.title}</p>
+            <h1 className="text-2xl md:text-4xl font-bold text-text pr-32">{PROFILE.name}</h1>
+            <p className="mt-1.5 text-sm md:text-lg text-text-secondary">{PROFILE.title}</p>
             <div className="mt-3 flex flex-wrap items-center gap-2.5">
               <Link
                 to="/comparison"
-                className="inline-flex h-9 md:h-10 items-center rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-4 text-sm font-medium text-cyan-200 transition-colors hover:bg-cyan-500/20"
+                className="inline-flex h-9 md:h-10 items-center rounded-[2px] border border-accent-line bg-accent-soft px-4 text-sm font-medium text-accent transition-colors hover:bg-accent/15"
               >
                 直接看对比分析
               </Link>
-              <a href={`mailto:${PROFILE.email}`} className="inline-flex h-9 md:h-10 items-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-4 text-sm text-cyan-200 transition-colors hover:bg-cyan-500/20">
+              <a href={`mailto:${PROFILE.email}`} className="inline-flex h-9 md:h-10 items-center rounded-[2px] border border-border px-4 text-sm text-text-secondary transition-colors hover:border-border-strong hover:text-text">
                 邮箱联系
               </a>
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 md:h-10 items-center rounded-lg border border-purple-400/30 px-4 text-sm text-purple-100/80 transition-colors hover:bg-purple-500/10"
+                className="inline-flex h-9 md:h-10 items-center rounded-[2px] border border-border px-4 text-sm text-text-secondary transition-colors hover:border-border-strong hover:text-text"
               >
                 GitHub
               </a>
@@ -297,41 +296,41 @@ export function HomePage() {
       {/* ============ 精选案例 ============ */}
       <section id="cases" className="max-w-6xl mx-auto mb-4 scroll-mt-24">
         <div className="mb-2.5">
-          <h2 className="text-lg md:text-xl font-bold text-cyan-200">精选案例</h2>
+          <h2 className="text-lg md:text-xl font-bold text-text">精选案例</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-3">
           <Link
             to="/comparison"
-            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-colors hover:border-cyan-400/45 hover:bg-white/[0.06]"
+            className="group flex flex-col rounded-[2px] border border-border bg-surface p-4 transition-colors hover:border-border-strong"
           >
-            <span className="self-start rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-300">对比分析</span>
-            <h3 className="mt-2.5 text-base font-semibold text-cyan-100 group-hover:text-white">城乡 CPI 对比分析</h3>
-            <p className="mt-1.5 flex-1 text-sm font-medium text-purple-100/85">
+            <span className="self-start rounded-[2px] border border-border px-2 py-0.5 text-[11px] uppercase tracking-[0.08em] text-text-muted">对比分析</span>
+            <h3 className="mt-2.5 text-base font-semibold text-text group-hover:text-accent">城乡 CPI 对比分析</h3>
+            <p className="mt-1.5 flex-1 text-sm font-medium text-text-secondary">
               城市与农村 CPI 按分类逐项对比。
             </p>
-            <p className="mt-3 text-xs text-cyan-300/80">查看详情 →</p>
+            <p className="mt-3 text-xs text-accent">查看详情 →</p>
           </Link>
           <Link
             to="/projects"
-            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-colors hover:border-cyan-400/45 hover:bg-white/[0.06]"
+            className="group flex flex-col rounded-[2px] border border-border bg-surface p-4 transition-colors hover:border-border-strong"
           >
-            <span className="self-start rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-xs text-purple-200">数据集</span>
-            <h3 className="mt-2.5 text-base font-semibold text-cyan-100 group-hover:text-white">城市 / 农村 CPI 数据集</h3>
-            <p className="mt-1.5 flex-1 text-sm font-medium text-purple-100/85">
+            <span className="self-start rounded-[2px] border border-border px-2 py-0.5 text-[11px] uppercase tracking-[0.08em] text-text-muted">数据集</span>
+            <h3 className="mt-2.5 text-base font-semibold text-text group-hover:text-accent">城市 / 农村 CPI 数据集</h3>
+            <p className="mt-1.5 flex-1 text-sm font-medium text-text-secondary">
               把 10 组城乡 CPI 月度数据整理成可用长表。
             </p>
-            <p className="mt-3 text-xs text-cyan-300/80">查看详情 →</p>
+            <p className="mt-3 text-xs text-accent">查看详情 →</p>
           </Link>
           <Link
             to={featuredHref}
-            className="group flex flex-col rounded-xl border border-purple-500/20 bg-white/[0.04] p-4 transition-colors hover:border-cyan-400/45 hover:bg-white/[0.06]"
+            className="group flex flex-col rounded-[2px] border border-border bg-surface p-4 transition-colors hover:border-border-strong"
           >
-            <span className="self-start rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-3 py-1 text-xs text-fuchsia-200">数据处理</span>
-            <h3 className="mt-2.5 text-base font-semibold text-cyan-100 group-hover:text-white">Python 清洗与可视化</h3>
-            <p className="mt-1.5 flex-1 text-sm font-medium text-purple-100/85">
+            <span className="self-start rounded-[2px] border border-border px-2 py-0.5 text-[11px] uppercase tracking-[0.08em] text-text-muted">数据处理</span>
+            <h3 className="mt-2.5 text-base font-semibold text-text group-hover:text-accent">Python 清洗与可视化</h3>
+            <p className="mt-1.5 flex-1 text-sm font-medium text-text-secondary">
               从原始宽表到可复现的图表脚本。
             </p>
-            <p className="mt-3 text-xs text-cyan-300/80">查看详情 →</p>
+            <p className="mt-3 text-xs text-accent">查看详情 →</p>
           </Link>
         </div>
       </section>
@@ -340,29 +339,29 @@ export function HomePage() {
       <section id="datasets">
         <div className="max-w-6xl mx-auto">
           <div className="mb-2">
-            <p className="text-xs md:text-sm text-purple-200/50">以下是支撑案例的原始数据集，可点开查看明细。</p>
+            <p className="text-xs md:text-sm text-text-muted">以下是支撑案例的原始数据集，可点开查看明细。</p>
           </div>
           {/* 主内容卡片容器 */}
-          <div className="bg-white/5 rounded-2xl shadow-[0_0_40px_rgba(168,85,247,0.1)] border border-purple-500/20 p-2 md:p-3">
+          <div className="rounded-[2px] border border-border bg-surface p-4 md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div>
-                <h2 className="text-lg font-bold text-cyan-200 flex items-center gap-2">
-                  <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block" />
+                <h2 className="text-[15px] md:text-base font-semibold text-text flex items-center gap-2">
+                  <span className="inline-block w-[2px] h-5 bg-accent" />
                   我的数据
                 </h2>
-                <p className="mt-1 text-sm text-purple-200/60">已导入 {datasets.length} 个数据集</p>
+                <p className="mt-1 font-mono text-xs text-text-muted">已导入 {datasets.length} 个数据集</p>
               </div>
               <div className="grid grid-cols-2 gap-4 w-full max-w-sm sm:ml-auto">
                 <Link
                   to="/comparison"
-                  className="w-full h-10 px-4 flex items-center justify-center text-sm font-medium whitespace-nowrap rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white hover:shadow-lg hover:shadow-purple-500/30 hover:scale-[1.02] transition-[transform,box-shadow]"
+                  className="w-full h-10 px-4 flex items-center justify-center text-sm font-medium whitespace-nowrap rounded-[2px] border border-accent-line bg-accent-soft text-accent hover:bg-accent/15 transition-colors"
                 >
                   <i className="ri-bar-chart-box-line mr-1"></i>对比分析
                 </Link>
                 <button
                   onClick={handleOpenCreateFolder}
                   disabled={dbLoading}
-                  className="w-full h-10 px-4 flex items-center justify-center text-sm font-medium whitespace-nowrap rounded-lg border border-cyan-400/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400/60 transition-colors"
+                  className="w-full h-10 px-4 flex items-center justify-center text-sm font-medium whitespace-nowrap rounded-[2px] border border-border text-text-secondary hover:border-border-strong hover:text-text transition-colors"
                 >
                   <i className="ri-folder-add-line mr-1"></i>新建文件夹
                 </button>
@@ -378,18 +377,18 @@ export function HomePage() {
 
           {/* 导入成功提示 */}
           {importSuccess && (
-            <div className="mb-4 p-3 bg-green-500/10 border border-green-500/30 rounded-lg">
-              <p className="text-green-300 font-medium">✓ 数据导入成功！</p>
+            <div className="mb-4 p-3 bg-surface-2 border border-border rounded-[2px]">
+              <p className="text-success font-medium">✓ 数据导入成功！</p>
             </div>
           )}
 
           {/* 导入失败提示 */}
           {importError && (
-            <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg flex justify-between items-center">
-              <p className="text-red-300 font-medium">✗ {importError}</p>
+            <div className="mb-4 p-3 bg-surface-2 border border-border rounded-[2px] flex justify-between items-center">
+              <p className="text-danger font-medium">✗ {importError}</p>
               <button
                 onClick={() => setImportError(null)}
-                className="text-red-400 hover:text-red-300"
+                className="text-danger hover:opacity-80 transition-opacity"
               >
                 ✕
               </button>
@@ -398,33 +397,30 @@ export function HomePage() {
 
           {/* 统计卡片 */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-3 mb-3">
-            <div className="relative overflow-hidden bg-white/5 rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300">
-              <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-cyan-400 to-cyan-600" />
-              <p className="text-xs text-purple-200/60 mb-1 tracking-wider">总 数 据 集</p>
-              <p className="text-lg font-bold bg-gradient-to-r from-cyan-200 to-purple-200 bg-clip-text text-transparent">
+            <div className="rounded-[2px] border border-border bg-surface-2 p-3 transition-colors">
+              <p className="text-[11px] uppercase tracking-[0.08em] text-text-muted mb-1">总 数 据 集</p>
+              <p className="font-mono tabular-nums text-lg font-semibold text-text">
                 {formatNumber(datasets.length)}
-                <span className="ml-2 text-sm font-medium text-purple-200/50">个</span>
+                <span className="ml-2 text-xs font-normal text-text-muted">个</span>
               </p>
             </div>
-            <div className="relative overflow-hidden bg-white/5 rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300">
-              <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-purple-400 to-purple-600" />
-              <p className="text-xs text-purple-200/60 mb-1 tracking-wider">总 数 据 行</p>
-              <p className="text-lg font-bold bg-gradient-to-r from-cyan-200 to-purple-200 bg-clip-text text-transparent">
+            <div className="rounded-[2px] border border-border bg-surface-2 p-3 transition-colors">
+              <p className="text-[11px] uppercase tracking-[0.08em] text-text-muted mb-1">总 数 据 行</p>
+              <p className="font-mono tabular-nums text-lg font-semibold text-text">
                 {formatNumber(datasets.reduce((sum, d) => sum + d.rowCount, 0))}
-                <span className="ml-2 text-sm font-medium text-purple-200/50">行</span>
+                <span className="ml-2 text-xs font-normal text-text-muted">行</span>
               </p>
             </div>
-            <div className="relative overflow-hidden bg-white/5 rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300">
-              <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-fuchsia-400 to-cyan-500" />
-              <p className="text-xs text-purple-200/60 mb-1 tracking-wider">对 比 案 例</p>
-              <p className="text-lg font-bold bg-gradient-to-r from-cyan-200 to-purple-200 bg-clip-text text-transparent">
+            <div className="rounded-[2px] border border-border bg-surface-2 p-3 transition-colors">
+              <p className="text-[11px] uppercase tracking-[0.08em] text-text-muted mb-1">对 比 案 例</p>
+              <p className="font-mono tabular-nums text-lg font-semibold text-text">
                 4
-                <span className="ml-2 text-sm font-medium text-purple-200/50">组</span>
+                <span className="ml-2 text-xs font-normal text-text-muted">组</span>
               </p>
             </div>
           </div>
 
-          <p className="mb-3 text-[11px] md:text-xs leading-relaxed text-purple-200/45">
+          <p className="mb-3 text-[11px] md:text-xs leading-relaxed text-text-muted">
             新建的文件夹只保存在当前浏览器。
           </p>
 
@@ -432,10 +428,10 @@ export function HomePage() {
           <div className="mb-2 flex items-center gap-2 text-sm">
             <button
               onClick={() => { setCurrentFolderId(null); setSearchQuery(''); }}
-              className={`px-2 py-1 rounded transition-colors ${currentFolderId === null ? 'text-cyan-300 font-medium' : 'text-purple-200/60 hover:text-cyan-300'}`}
+              className={`px-2 py-1 rounded-[2px] transition-colors ${currentFolderId === null ? 'text-accent font-medium' : 'text-text-secondary hover:text-accent'}`}
             >
               <svg
-                className="mr-2 inline-block h-4 w-4 align-[-2px] text-[#00B4D8] dark:text-[#6BC5E8]"
+                className="mr-2 inline-block h-4 w-4 align-[-2px] text-accent"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
@@ -446,14 +442,14 @@ export function HomePage() {
             </button>
             {currentFolderId !== null && (
               <>
-                <span className="text-purple-300/40">/</span>
-                <span className="px-2 py-1 text-cyan-300 font-medium">
+                <span className="text-text-muted">/</span>
+                <span className="px-2 py-1 text-accent font-medium">
                   📁 {folders.find(f => f.id === currentFolderId)?.name ?? '未知文件夹'}
                 </span>
                 <button
                   type="button"
                   onClick={() => { setCurrentFolderId(null); setSearchQuery(''); }}
-                  className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg border border-cyan-400/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400/60 hover:shadow-[0_0_20px_rgba(34,211,238,0.25)] transition-[background-color,border-color,box-shadow]"
+                  className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-[2px] border border-border text-text-secondary hover:border-border-strong hover:text-text transition-colors"
                 >
                   <i className="ri-arrow-go-back-line text-base" aria-hidden="true"></i>
                   返回首页
@@ -465,7 +461,7 @@ export function HomePage() {
           {/* 文件夹卡片网格（仅根目录显示） */}
           {currentFolderId === null && folders.length > 0 && (
             <div className="mb-3">
-              <h3 className="text-sm font-medium text-purple-200/60 mb-2 flex items-center gap-2">
+              <h3 className="text-[11px] uppercase tracking-[0.08em] text-text-muted mb-2 flex items-center gap-2">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                 </svg>
@@ -481,7 +477,7 @@ export function HomePage() {
                       e.dataTransfer.effectAllowed = 'move';
                     }}
                     onDragEnd={() => setDragOverFolderId(null)}
-                    className={`group relative flex items-center gap-3 bg-white/5 rounded-xl border border-purple-500/20 p-2 hover:border-cyan-400/60 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300 cursor-pointer${dragOverFolderId === folder.id ? ' border-cyan-400 bg-cyan-500/10 shadow-[0_0_35px_rgba(34,211,238,0.35)] scale-[1.02]' : ''}`}
+                    className={`group relative flex items-center gap-3 rounded-[2px] border p-2 transition-colors cursor-pointer ${dragOverFolderId === folder.id ? 'border-accent bg-accent-soft' : 'border-border bg-surface-2 hover:border-border-strong'}`}
                     onClick={() => { setCurrentFolderId(folder.id); setSearchQuery(''); }}
                     onDragOver={(e) => {
                       e.preventDefault();
@@ -505,16 +501,16 @@ export function HomePage() {
                       }
                     }}
                   >
-                    <span className="text-2xl group-hover:scale-110 transition-transform">📁</span>
+                    <span className="text-2xl">📁</span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-cyan-100 group-hover:text-cyan-200 truncate">{folder.name}</p>
-                      <p className="text-xs text-purple-200/50">{datasets.filter(d => d.folderId === folder.id).length} 个数据集</p>
+                      <p className="text-sm font-medium text-text group-hover:text-accent truncate">{folder.name}</p>
+                      <p className="text-xs text-text-muted font-mono tabular-nums">{datasets.filter(d => d.folderId === folder.id).length} 个数据集</p>
                     </div>
                     {/* 重命名按钮 */}
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); handleOpenRenameFolder(folder); }}
-                      className="absolute top-1.5 right-7 p-1 rounded text-purple-300/50 hover:text-cyan-300 hover:bg-cyan-500/10 transition-colors opacity-0 group-hover:opacity-100"
+                      className="absolute top-1.5 right-7 p-1 rounded-[2px] text-text-muted hover:text-accent hover:bg-accent-soft transition-colors opacity-0 group-hover:opacity-100"
                       aria-label="重命名文件夹"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -525,7 +521,7 @@ export function HomePage() {
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); setDeletingFolder(folder); }}
-                      className="absolute top-1.5 right-1.5 p-1 rounded text-purple-300/50 hover:text-red-400 hover:bg-red-500/10 transition-colors opacity-0 group-hover:opacity-100"
+                      className="absolute top-1.5 right-1.5 p-1 rounded-[2px] text-text-muted hover:text-danger hover:bg-danger/10 transition-colors opacity-0 group-hover:opacity-100"
                       aria-label="删除文件夹"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -540,7 +536,7 @@ export function HomePage() {
 
           {/* 根目录下"未分类"标题 */}
           {currentFolderId === null && (
-            <h3 className="text-sm font-medium text-purple-200/60 mb-2 flex items-center gap-2">
+            <h3 className="text-[11px] uppercase tracking-[0.08em] text-text-muted mb-2 flex items-center gap-2">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
               </svg>
@@ -552,7 +548,7 @@ export function HomePage() {
           <div className="mb-3">
             <div className="relative">
               <svg
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple-300/60"
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -564,7 +560,7 @@ export function HomePage() {
                 placeholder="搜索数据集名称或文件名..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-2 bg-white/5 border border-purple-500/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-cyan-400/50 text-gray-100 placeholder-purple-200/40 transition-[border-color,box-shadow] text-sm"
+                className="w-full pl-12 pr-4 py-2 bg-surface-2 border border-border rounded-[2px] focus:outline-none focus:border-accent-line focus:ring-2 focus:ring-accent/20 text-text placeholder-text-muted transition-colors text-sm"
               />
             </div>
           </div>
@@ -573,11 +569,11 @@ export function HomePage() {
           {datasets.length > 0 ? (
             filteredDatasets.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3">
-                {filteredDatasets.map((dataset, idx) => (
+                {filteredDatasets.map((dataset) => (
                   <Link
                     key={dataset.id}
                     to={`/project/${dataset.id}`}
-                    className={`group relative overflow-hidden bg-gradient-to-b from-white/5 to-purple-500/5 rounded-xl border border-purple-500/20 p-2 hover:shadow-lg hover:border-cyan-400/60 hover:-translate-y-1 transition-[transform,box-shadow,border-color] duration-300 cursor-pointer ${dragOverDatasetId === dataset.id ? 'ring-2 ring-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.35)]' : ''}`}
+                    className={`group relative overflow-hidden bg-surface rounded-[2px] border border-border p-3 transition-colors hover:border-border-strong cursor-pointer ${dragOverDatasetId === dataset.id ? 'ring-1 ring-accent' : ''}`}
                     draggable
                     onDragStart={(e) => {
                       e.dataTransfer.setData('text/plain', dataset.id);
@@ -605,18 +601,10 @@ export function HomePage() {
                   >
                     {/* 卡片顶部色条 */}
                     <div
-                      className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r opacity-0 group-hover:opacity-100 transition-opacity"
-                      style={{
-                        backgroundImage:
-                          idx % 3 === 0
-                            ? 'linear-gradient(to right, #22d3ee, #06b6d4)'
-                            : idx % 3 === 1
-                            ? 'linear-gradient(to right, #a78bfa, #8b5cf6)'
-                            : 'linear-gradient(to right, #38bdf8, #0ea5e9)',
-                      }}
+                      className="absolute top-0 left-0 right-0 h-px bg-accent opacity-0 group-hover:opacity-100 transition-opacity"
                     />
                     <div className="flex items-start justify-between gap-2 mb-2">
-                      <h3 className="text-base font-semibold text-cyan-100 group-hover:text-cyan-200 line-clamp-1 min-w-0">
+                      <h3 className="text-base font-semibold text-text group-hover:text-accent line-clamp-1 min-w-0">
                         {dataset.name}
                       </h3>
                       <div className="relative flex items-center gap-2 shrink-0">
@@ -628,7 +616,7 @@ export function HomePage() {
                             e.stopPropagation();
                             setMovingDatasetId(movingDatasetId === dataset.id ? null : dataset.id);
                           }}
-                          className="p-1.5 rounded-lg text-purple-300/50 hover:text-cyan-300 hover:bg-cyan-500/10 transition-colors opacity-0 group-hover:opacity-100"
+                          className="p-1.5 rounded-[2px] text-text-muted hover:text-accent hover:bg-accent-soft transition-colors opacity-0 group-hover:opacity-100"
                           aria-label="移动到文件夹"
                           title="移动到文件夹"
                         >
@@ -644,7 +632,7 @@ export function HomePage() {
                             e.stopPropagation();
                             setDeleteTarget(dataset);
                           }}
-                          className="p-1.5 rounded-lg text-purple-300/50 hover:text-red-400 hover:bg-red-500/10 transition-colors opacity-0 group-hover:opacity-100"
+                          className="p-1.5 rounded-[2px] text-text-muted hover:text-danger hover:bg-danger/10 transition-colors opacity-0 group-hover:opacity-100"
                           aria-label="删除数据集"
                         >
                           <svg
@@ -662,28 +650,20 @@ export function HomePage() {
                           </svg>
                         </button>
                         <span
-                          className="shrink-0 text-xs px-2 py-0.5 rounded-full font-medium"
-                          style={{
-                            backgroundColor:
-                              dataset.fileType === 'csv'
-                                ? 'rgba(34, 211, 238, 0.1)'
-                                : 'rgba(167, 139, 250, 0.1)',
-                            color:
-                              dataset.fileType === 'csv' ? '#0891b2' : '#7c3aed',
-                          }}
+                          className={`shrink-0 text-xs px-2 py-0.5 rounded-[2px] font-medium ${dataset.fileType === 'csv' ? 'bg-accent-soft text-accent' : 'bg-surface-2 text-text-secondary'}`}
                         >
                           {dataset.fileType.toUpperCase()}
                         </span>
                         {/* 移动到文件夹下拉菜单 */}
                         {movingDatasetId === dataset.id && (
                           <div
-                            className="absolute right-0 top-full mt-1 z-10 bg-[#0f1424] border border-purple-500/30 rounded-lg shadow-lg py-1 w-40"
+                            className="absolute right-0 top-full mt-1 z-10 bg-surface border border-border rounded-[2px] py-1 w-40"
                             onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
                           >
                             <button
                               type="button"
                               onClick={() => handleMoveToFolder(dataset.id, null)}
-                              className={`w-full text-left px-3 py-1.5 text-sm hover:bg-cyan-500/10 transition-colors ${!dataset.folderId ? 'text-cyan-300' : 'text-purple-100/80'}`}
+                              className={`w-full text-left px-3 py-1.5 text-sm hover:bg-accent-soft transition-colors ${!dataset.folderId ? 'text-accent' : 'text-text-secondary'}`}
                             >
                               未分类
                             </button>
@@ -692,7 +672,7 @@ export function HomePage() {
                                 key={folder.id}
                                 type="button"
                                 onClick={() => handleMoveToFolder(dataset.id, folder.id)}
-                                className={`w-full text-left px-3 py-1.5 text-sm hover:bg-cyan-500/10 transition-colors truncate ${dataset.folderId === folder.id ? 'text-cyan-300' : 'text-purple-100/80'}`}
+                                className={`w-full text-left px-3 py-1.5 text-sm hover:bg-accent-soft transition-colors truncate ${dataset.folderId === folder.id ? 'text-accent' : 'text-text-secondary'}`}
                               >
                                 📁 {folder.name}
                               </button>
@@ -702,21 +682,21 @@ export function HomePage() {
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-sm text-purple-100/80 flex items-center gap-1.5">
-                        <svg className="w-4 h-4 text-purple-300/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <p className="text-sm text-text-secondary flex items-center gap-1.5">
+                        <svg className="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
                         </svg>
-                        {formatNumber(dataset.rowCount)} 行数据
+                        <span className="font-mono tabular-nums">{formatNumber(dataset.rowCount)}</span> 行数据
                       </p>
-                      <p className="text-xs text-purple-200/50 flex items-center gap-1.5">
+                      <p className="text-xs text-text-muted flex items-center gap-1.5">
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        导入于 {formatDate(dataset.createdAt)}
+                        导入于 <span className="font-mono tabular-nums">{formatDate(dataset.createdAt)}</span>
                       </p>
                     </div>
                     {/* 卡片底部箭头指示 */}
-                    <div className="mt-3 pt-2 border-t border-purple-500/10 flex items-center justify-between text-xs text-purple-200/40 group-hover:text-cyan-300 transition-colors">
+                    <div className="mt-3 pt-2 border-t border-border flex items-center justify-between text-xs text-text-muted group-hover:text-accent transition-colors">
                       <span>查看详情</span>
                       <svg
                         className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
@@ -731,20 +711,20 @@ export function HomePage() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-14 bg-white/5 rounded-xl border border-purple-500/20 border-dashed">
-                <div className="text-purple-300/40 text-5xl mb-3">🔍</div>
-                <p className="text-purple-200/60">未找到匹配的数据集</p>
+              <div className="text-center py-14 bg-surface-2 rounded-[2px] border border-dashed border-border">
+                <div className="text-text-muted text-5xl mb-3">🔍</div>
+                <p className="text-text-secondary">未找到匹配的数据集</p>
               </div>
             )
           ) : (
-            <div className="text-center py-16 bg-white/5 rounded-xl border border-purple-500/20 border-dashed">
-              <div className="text-purple-300/40 text-6xl mb-4">📁</div>
-              <p className="text-cyan-200 text-lg mb-2 font-medium">暂无数据集</p>
-              <p className="text-purple-200/50 text-sm mb-6">开始导入你第一个数据作品吧</p>
+            <div className="text-center py-16 bg-surface-2 rounded-[2px] border border-dashed border-border">
+              <div className="text-text-muted text-6xl mb-4">📁</div>
+              <p className="text-text text-lg mb-2 font-medium">暂无数据集</p>
+              <p className="text-text-muted text-sm mb-6">开始导入你第一个数据作品吧</p>
               <button
                 onClick={handleImport}
                 disabled={isImporting || dbLoading}
-                className="px-6 py-2.5 bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-cyan-500/20 transition-[box-shadow]"
+                className="h-10 px-4 rounded-[2px] border border-accent-line bg-accent-soft text-accent text-sm font-medium hover:bg-accent/15 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isImporting ? '导入中...' : '导 入 第 一 个 数 据 集'}
               </button>
@@ -758,7 +738,7 @@ export function HomePage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="mt-8 py-8 text-center text-sm text-purple-200/40 border-t border-purple-500/10"
+            className="mt-8 py-8 text-center text-xs text-text-muted border-t border-border"
           >
             <p>© 2026 Data Portfolio · 用数据记录成长 · Python 数据处理 · ECharts 可视化</p>
           </motion.div>
@@ -768,23 +748,23 @@ export function HomePage() {
       {/* 删除确认对话框 */}
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70" onClick={() => setDeleteTarget(null)}>
-          <div className="bg-[#0f1424] rounded-xl shadow-[0_0_40px_rgba(168,85,247,0.3)] border border-purple-500/30 w-full max-w-sm mx-4 p-6" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-lg font-semibold text-cyan-200">确认删除</h3>
-            <p className="mt-2 text-sm text-purple-100/80">
+          <div className="bg-surface rounded-[2px] border border-border w-full max-w-sm mx-4 p-6" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-lg font-semibold text-text">确认删除</h3>
+            <p className="mt-2 text-sm text-text-secondary">
               确定要删除 {deleteTarget.name} 吗？此操作不可撤销。
             </p>
             <div className="mt-6 flex justify-end gap-3">
               <button
                 type="button"
                 onClick={handleDelete}
-                className="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded-lg hover:bg-red-600 transition-colors"
+                className="px-4 py-2 text-sm font-medium bg-danger text-white rounded-[2px] hover:opacity-90 transition-opacity"
               >
                 确认删除
               </button>
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 text-sm font-medium text-purple-200 bg-white/5 hover:bg-white/10 border border-purple-500/20 rounded-lg transition-colors"
+                className="px-4 py-2 text-sm font-medium bg-surface-2 border border-border text-text-secondary rounded-[2px] hover:border-border-strong hover:text-text transition-colors"
               >
                 取消
               </button>
@@ -797,10 +777,10 @@ export function HomePage() {
       {showFolderModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70" onClick={() => setShowFolderModal(false)}>
           <div
-            className="bg-[#0f1424] rounded-xl shadow-[0_0_40px_rgba(168,85,247,0.3)] border border-purple-500/30 w-full max-w-sm mx-4 p-6"
+            className="bg-surface rounded-[2px] border border-border w-full max-w-sm mx-4 p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-lg font-semibold text-cyan-200">
+            <h3 className="text-lg font-semibold text-text">
               {folderModalMode === 'create' ? '新建文件夹' : '重命名文件夹'}
             </h3>
             <input
@@ -809,7 +789,7 @@ export function HomePage() {
               onChange={(e) => setFolderNameInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') handleConfirmFolder(); }}
               placeholder="输入文件夹名称"
-              className="mt-4 w-full px-4 py-2.5 bg-white/5 border border-purple-500/20 rounded-lg text-cyan-100 placeholder-purple-200/40 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-400/50"
+              className="mt-4 w-full px-4 py-2.5 bg-surface-2 border border-border rounded-[2px] text-text placeholder-text-muted focus:outline-none focus:border-accent-line focus:ring-2 focus:ring-accent/20 transition-colors"
               autoFocus
             />
             <div className="mt-6 flex justify-end gap-3">
@@ -817,14 +797,14 @@ export function HomePage() {
                 type="button"
                 onClick={handleConfirmFolder}
                 disabled={!folderNameInput.trim()}
-                className="px-4 py-2 text-sm font-medium text-white bg-cyan-500 rounded-lg hover:bg-cyan-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 text-sm font-medium rounded-[2px] border border-accent-line bg-accent-soft text-accent hover:bg-accent/15 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {folderModalMode === 'create' ? '创建' : '保存'}
               </button>
               <button
                 type="button"
                 onClick={() => setShowFolderModal(false)}
-                className="px-4 py-2 text-sm font-medium text-purple-200 bg-white/5 hover:bg-white/10 border border-purple-500/20 rounded-lg transition-colors"
+                className="px-4 py-2 text-sm font-medium bg-surface-2 border border-border text-text-secondary rounded-[2px] hover:border-border-strong hover:text-text transition-colors"
               >
                 取消
               </button>
@@ -837,25 +817,25 @@ export function HomePage() {
       {deletingFolder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70" onClick={() => setDeletingFolder(null)}>
           <div
-            className="bg-[#0f1424] rounded-xl shadow-[0_0_40px_rgba(168,85,247,0.3)] border border-purple-500/30 w-full max-w-sm mx-4 p-6"
+            className="bg-surface rounded-[2px] border border-border w-full max-w-sm mx-4 p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-lg font-semibold text-cyan-200">删除文件夹</h3>
-            <p className="mt-2 text-sm text-purple-100/80">
+            <h3 className="text-lg font-semibold text-text">删除文件夹</h3>
+            <p className="mt-2 text-sm text-text-secondary">
               确定要删除文件夹「{deletingFolder.name}」吗？文件夹必须为空才能删除。
             </p>
             <div className="mt-6 flex justify-end gap-3">
               <button
                 type="button"
                 onClick={handleConfirmDeleteFolder}
-                className="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded-lg hover:bg-red-600 transition-colors"
+                className="px-4 py-2 text-sm font-medium bg-danger text-white rounded-[2px] hover:opacity-90 transition-opacity"
               >
                 确认删除
               </button>
               <button
                 type="button"
                 onClick={() => setDeletingFolder(null)}
-                className="px-4 py-2 text-sm font-medium text-purple-200 bg-white/5 hover:bg-white/10 border border-purple-500/20 rounded-lg transition-colors"
+                className="px-4 py-2 text-sm font-medium bg-surface-2 border border-border text-text-secondary rounded-[2px] hover:border-border-strong hover:text-text transition-colors"
               >
                 取消
               </button>

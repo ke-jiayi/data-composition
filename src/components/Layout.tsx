@@ -4,8 +4,9 @@ import { Link, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 
 const navLinks = [
-  { to: '/home', label: '首页' },
-  { to: '/projects', label: '项目' },
+  { to: '/home', label: '报告目录' },
+  { to: '/projects', label: '数据集' },
+  { to: '/comparison', label: '对比分析' },
   { to: '/about', label: '关于' },
 ];
 
@@ -37,14 +38,14 @@ export function Layout({ children }: LayoutProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0e1a] overflow-x-clip">
+    <div className="min-h-screen bg-bg overflow-x-clip">
       {/* Header */}
       <Header onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
 
       {/* Sidebar */}
       <aside
         ref={sidebarRef}
-        className={`fixed left-0 top-18 bottom-0 w-[240px] bg-[#0a0e1a]/95 shadow-[4px_0_30px_rgba(168,85,247,0.15)] border-r border-purple-500/20 z-30 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed left-0 top-18 bottom-0 w-[240px] bg-bg/95 border-r border-border z-30 transform transition-transform duration-300 ease-in-out ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -55,16 +56,11 @@ export function Layout({ children }: LayoutProps) {
                 <Link
                   to={link.to}
                   onClick={handleNavClick}
-                  className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors ${
+                  className={`block px-4 py-2.5 rounded-[2px] text-sm transition-colors border-l-2 ${
                     isActive(link.to)
-                      ? 'bg-cyan-500/15 border-l-2 border-cyan-400'
-                      : 'text-gray-400 hover:text-purple-300 hover:bg-purple-500/5'
+                      ? 'border-accent bg-accent-soft text-accent'
+                      : 'border-transparent text-text-secondary hover:text-text hover:bg-surface'
                   }`}
-                  style={
-                    isActive(link.to)
-                      ? { color: '#6BC5E8', textShadow: '0 0 8px #6BC5E8, 0 0 20px rgba(107, 197, 232, 0.3)' }
-                      : undefined
-                  }
                 >
                   {link.label}
                 </Link>
