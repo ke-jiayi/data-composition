@@ -8,6 +8,8 @@ const PROFILE = {
   email: '2964216837@qq.com',
 };
 
+const MAIL_HREF = `mailto:${PROFILE.email}?subject=${encodeURIComponent('数据分析岗位应聘咨询')}&body=${encodeURIComponent('您好，我在作品集网站看到您的联系方式，想进一步沟通。')}`;
+
 const CASES = [
   {
     metric: '10 组',
@@ -112,7 +114,7 @@ export function AboutPage() {
               </li>
               <li>
                 <a
-                  href={`mailto:${PROFILE.email}`}
+                  href={MAIL_HREF}
                   className="inline-flex items-center gap-2 text-cyan-700 dark:text-cyan-300 hover:underline transition-colors"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -120,6 +122,7 @@ export function AboutPage() {
                   </svg>
                   邮箱：{PROFILE.email}
                 </a>
+                <span className="mt-1 block text-sm text-gray-700 dark:text-[#E2E8F0] select-all">或直接复制：{PROFILE.email}</span>
               </li>
             </ul>
           </section>

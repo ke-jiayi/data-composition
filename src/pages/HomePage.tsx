@@ -22,9 +22,11 @@ const PROFILE = {
   title: '数据分析 · SQL / Excel / Python',
   jobTarget: '数据分析师',
   city: '广州',
-  email: 'ke-jiayi@users.noreply.github.com',
+  email: '2964216837@qq.com',
   github: 'https://github.com/ke-jiayi',
 };
+
+const MAIL_HREF = `mailto:${PROFILE.email}?subject=${encodeURIComponent('数据分析岗位应聘咨询')}&body=${encodeURIComponent('您好，我在作品集网站看到您的联系方式，想进一步沟通。')}`;
 
 export function HomePage() {
   const { isLoading: dbLoading, createDataset, saveData, getAllDatasets, deleteDataset, getAllFolders, createFolder, updateFolderName, deleteFolder, updateDataset, reorderFolders, reorderDatasets, seedPresetData } = useDB();
@@ -302,9 +304,10 @@ export function HomePage() {
               >
                 直接看对比分析
               </Link>
-              <a href={`mailto:${PROFILE.email}`} className="inline-flex h-9 md:h-10 items-center rounded-[2px] border border-border px-4 text-sm text-text-secondary transition-colors hover:border-border-strong hover:text-text">
+              <a href={MAIL_HREF} className="inline-flex h-9 md:h-10 items-center rounded-[2px] border border-border px-4 text-sm text-text-secondary transition-colors hover:border-border-strong hover:text-text">
                 邮箱联系
               </a>
+              <span className="self-center text-xs md:text-sm text-text select-all">或直接复制：{PROFILE.email}</span>
               <a
                 href={PROFILE.github}
                 target="_blank"
