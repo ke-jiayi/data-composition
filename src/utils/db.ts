@@ -422,10 +422,10 @@ export async function isDBEmpty(): Promise<boolean> {
 
 // ==================== 演示数据预置 ====================
 
-// 版本标记：写入成功后记录，避免重复灌入
-export const PRESET_SEED_MARKER = 'preset_seeded_v1';
+// 写入成功后记录，避免重复灌入
+export const PRESET_SEED_KEY = 'preset_seeded_v2';
+const PRESET_SEED_LEGACY_KEY = 'preset_seeded_v1';
 
-// 固定文件夹 id，保证「恢复演示数据」按 id 幂等写入
 const PRESET_FOLDER_IDS: Record<'城市' | '农村', string> = {
   城市: 'preset-folder-city',
   农村: 'preset-folder-rural',
@@ -436,20 +436,35 @@ const PRESET_FOLDER_ORDER: Record<'城市' | '农村', number> = {
   农村: 1,
 };
 
-// 固定导入时间，保证预置数据的「导入于」稳定可复现
+// 不绑定文件夹、留在未分类的预置数据集
+const PRESET_UNFILED_NAMES = new Set(['城市1', '农村1']);
+
 const PRESET_CREATED_AT = new Date('2026-01-01T00:00:00Z').getTime();
 
-// 预置数据集固定 id，如 城市3 -> preset-city-3
+// 预置数据集固定 id，如 城市3 对应 preset-city-3
 function presetDatasetId(name: string): string {
   const prefix = name.startsWith('城市') ? 'city' : 'rural';
   return `preset-${prefix}-${name.replace(/\D/g, '')}`;
 }
 
-/**
- * 写入演示数据：创建「城市」「农村」文件夹，并灌入 10 个预置数据集。
- * - 默认仅当本地无数据集且未写过标记时执行；
- * - force 用于首页「恢复演示数据」，按固定 id 覆盖/补齐。
- */
+function isPresetName(name: string): boolean {
+  return PRESET_DATASETS.some(preset => preset.name === name);
+}
+
+// 旧版种子只写入一列，按名称加列数识别，避免误删用户数据
+function isLegacyPresetDataset(dataset: Dataset): boolean {
+  return isPresetName(dataset.name) && dataset.columns.length <= 1;
+}
+
+async function removeLegacyPresetDatasets(): Promise<void> {
+  const db = await initDB();
+  const datasets = await db.getAll('datasets');
+  const legacyDatasets = datasets.filter(isLegacyPresetDataset);
+  for (const dataset of legacyDatasets) {
+    await deleteDataset(dataset.id);
+  }
+}
+
 export async function seedPresetData(options: { force?: boolean } = {}): Promise<boolean> {
   const { force = false } = options;
 
@@ -457,21 +472,28 @@ export async function seedPresetData(options: { force?: boolean } = {}): Promise
     const db = await initDB();
 
     if (!force) {
-      if (localStorage.getItem(PRESET_SEED_MARKER)) return false;
+      if (localStorage.getItem(PRESET_SEED_KEY)) {
+        localStorage.removeItem(PRESET_SEED_LEGACY_KEY);
+        return false;
+      }
+
       const existing = await db.getAll('datasets');
-      if (existing.length > 0) {
-        // 本地已有数据，记录标记后不再自动灌入
-        localStorage.setItem(PRESET_SEED_MARKER, '1');
+      const hasLegacy = existing.some(isLegacyPresetDataset);
+      if (existing.length > 0 && !hasLegacy) {
+        localStorage.setItem(PRESET_SEED_KEY, '1');
+        localStorage.removeItem(PRESET_SEED_LEGACY_KEY);
         return false;
       }
     }
 
-    // 文件夹：优先复用同名文件夹，避免恢复时产生重复目录
+    // 先清理旧版种子的单列脏数据，用户自己的数据保持不动
+    await removeLegacyPresetDatasets();
+
     const existingFolders = await db.getAll('folders');
     const folderIdMap = new Map<string, string>();
     const foldersToPut: Folder[] = [];
 
-    (['城市', '农村'] as const).forEach((name) => {
+    (['城市', '农村'] as const).forEach(name => {
       const found = existingFolders.find(folder => folder.name === name);
       if (found) {
         folderIdMap.set(name, found.id);
@@ -491,11 +513,16 @@ export async function seedPresetData(options: { force?: boolean } = {}): Promise
     await Promise.all(foldersToPut.map(folder => foldersTx.store.put(folder)));
     await foldersTx.done;
 
-    // 数据集：固定 id + 绑定文件夹，城市1-5 / 农村1-5 各 5 个
     const orderByFolder = new Map<string, number>();
     const datasets: Dataset[] = PRESET_DATASETS.map(preset => {
-      const order = orderByFolder.get(preset.folderName) ?? 0;
-      orderByFolder.set(preset.folderName, order + 1);
+      const useFolder = !PRESET_UNFILED_NAMES.has(preset.name);
+      let folderId: string | undefined;
+      let order: number | undefined;
+      if (useFolder) {
+        folderId = folderIdMap.get(preset.folderName);
+        order = orderByFolder.get(preset.folderName) ?? 0;
+        orderByFolder.set(preset.folderName, order + 1);
+      }
       return {
         id: presetDatasetId(preset.name),
         name: preset.name,
@@ -504,7 +531,7 @@ export async function seedPresetData(options: { force?: boolean } = {}): Promise
         columns: preset.columns,
         rowCount: preset.rowCount,
         tags: ['XLSX'],
-        folderId: folderIdMap.get(preset.folderName),
+        folderId,
         order,
         createdAt: PRESET_CREATED_AT,
         updatedAt: PRESET_CREATED_AT,
@@ -515,7 +542,6 @@ export async function seedPresetData(options: { force?: boolean } = {}): Promise
     await Promise.all(datasets.map(dataset => datasetsTx.store.put(dataset)));
     await datasetsTx.done;
 
-    // 原始数据行：id 固定为 `${datasetId}-${行号}`，重复写入即覆盖
     const dataRows = PRESET_DATASETS.flatMap(preset => {
       const datasetId = presetDatasetId(preset.name);
       return preset.rows.map((row, index) => ({
@@ -529,10 +555,10 @@ export async function seedPresetData(options: { force?: boolean } = {}): Promise
     await Promise.all(dataRows.map(row => dataTx.store.put(row)));
     await dataTx.done;
 
-    // 绕过 CRUD 直接写入了 datasets / data，统一清空缓存避免脏读
     datasetCache.clear();
     dataCache.clear();
-    localStorage.setItem(PRESET_SEED_MARKER, '1');
+    localStorage.setItem(PRESET_SEED_KEY, '1');
+    localStorage.removeItem(PRESET_SEED_LEGACY_KEY);
     return true;
   } catch (err) {
     console.warn('演示数据预置失败，跳过：', err);
