@@ -45,7 +45,7 @@ export function Layout({ children }: LayoutProps) {
       {/* Sidebar */}
       <aside
         ref={sidebarRef}
-        className={`fixed left-0 top-18 bottom-0 w-[240px] bg-bg/95 border-r border-border z-30 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed left-0 top-20 bottom-0 w-[240px] bg-bg/95 border-r border-border z-30 transform transition-transform duration-300 ease-in-out ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -56,7 +56,7 @@ export function Layout({ children }: LayoutProps) {
                 <Link
                   to={link.to}
                   onClick={handleNavClick}
-                  className={`block px-4 py-2.5 rounded-[2px] text-sm transition-colors border-l-2 ${
+                  className={`block px-4 py-3.5 rounded-[2px] text-xl transition-colors border-l-2 ${
                     isActive(link.to)
                       ? 'border-accent bg-accent-soft text-accent'
                       : 'border-transparent text-text-secondary hover:text-text hover:bg-surface'
@@ -71,7 +71,7 @@ export function Layout({ children }: LayoutProps) {
       </aside>
 
       {/* Main Content */}
-      <main className={`pt-[72px] min-h-screen transition-all duration-300 ease-in-out ${isSidebarOpen ? 'ml-[240px]' : ''}`}>
+      <main className={`pt-[80px] min-h-screen transition-all duration-300 ease-in-out ${isSidebarOpen ? 'ml-[240px]' : ''}`}>
         <div className="p-2 md:p-3">{children}</div>
       </main>
     </div>

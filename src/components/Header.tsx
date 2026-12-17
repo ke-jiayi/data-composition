@@ -17,23 +17,23 @@ export function Header({ onToggleSidebar }: HeaderProps) {
   const short = `${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 h-18 bg-bg/95 border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-full">
+    <header className="fixed top-0 left-0 right-0 z-40 h-20 bg-bg/95 border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+        <div className="flex items-center justify-between gap-3 h-full py-2.5">
           <button
             onClick={onToggleSidebar}
-            className="flex items-center gap-2 text-text-secondary hover:text-accent transition-colors"
+            className="flex min-w-0 items-center gap-2.5 text-text-secondary hover:text-accent transition-colors"
             aria-label="Toggle sidebar"
           >
-            <span className="font-mono text-lg md:text-xl leading-none text-accent">K.</span>
-            <span className="text-base md:text-lg leading-none">导航</span>
+            <span className="font-mono text-3xl md:text-4xl font-semibold leading-none text-accent">K.</span>
+            <span className="text-xl md:text-2xl font-medium leading-none whitespace-nowrap">导航</span>
           </button>
 
-          <div className="flex items-center justify-between h-full">
-            <span className="hidden md:inline font-mono tabular-nums text-xs text-text-muted">
+          <div className="flex h-full shrink-0 items-center">
+            <span className="hidden md:inline font-mono tabular-nums whitespace-nowrap text-xl md:text-2xl text-accent">
               {full}
             </span>
-            <span className="md:hidden font-mono tabular-nums text-xs text-text-muted">
+            <span className="md:hidden font-mono tabular-nums whitespace-nowrap text-xl text-accent">
               {short}
             </span>
           </div>
