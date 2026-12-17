@@ -81,7 +81,7 @@ export function ComparisonPage() {
           <div className="min-w-0">
             <Link
               to="/home"
-              className="inline-flex items-center text-sm md:text-base transition-all px-3 py-1.5 rounded-lg border border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 hover:border-purple-400/60 text-purple-700 dark:text-[#B084DC]"
+              className="inline-flex items-center text-base md:text-lg transition-all px-3 py-1.5 rounded-lg border border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 hover:border-purple-400/60 text-purple-700 dark:text-[#B084DC]"
             >
               ← 返回首页
             </Link>
@@ -100,7 +100,7 @@ export function ComparisonPage() {
               value={selectedKey}
               onChange={(e) => setSelectedKey(e.target.value as ComparisonKey)}
               aria-label="选择对比组"
-              className="px-3 py-2 pr-9 rounded-lg bg-white dark:bg-[#1E1E24] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 text-sm focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-500/30 transition-colors cursor-pointer"
+              className="px-3 py-2 pr-9 rounded-lg bg-white dark:bg-[#1E1E24] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 text-base focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-500/30 transition-colors cursor-pointer"
             >
               <option value="city1">城市1 vs 农村1</option>
               <option value="city2">城市2 vs 农村2</option>
@@ -115,13 +115,13 @@ export function ComparisonPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4 items-stretch">
             {/* 左栏：各分类指数对比 */}
             <div className="h-full flex flex-col bg-white dark:bg-[#26262C] rounded-lg border border-gray-200 dark:border-[#3A3A44] shadow-sm dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] p-3 md:p-4">
-              <h2 className="flex shrink-0 items-center text-base md:text-lg font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
+              <h2 className="flex shrink-0 items-center text-xl font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
                 <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
                 各分类指数对比
               </h2>
               <div className="w-full aspect-[11.5/6.2] flex items-center justify-center">
                 {chartError ? (
-                  <p className="flex items-center justify-center w-full h-full text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
+                  <p className="flex items-center justify-center w-full h-full text-lg text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
                 ) : (
                   <img
                     src={data.leftImage}
@@ -135,20 +135,20 @@ export function ComparisonPage() {
                   />
                 )}
               </div>
-              <p className="shrink-0 text-sm md:text-base text-gray-600 dark:text-purple-200/70 mt-auto pt-4">
+              <p className="shrink-0 text-base md:text-lg text-gray-600 dark:text-purple-200/70 mt-auto pt-4">
                 {data.leftDesc}
               </p>
             </div>
 
             {/* 右栏：标题随对比项切换（单月截面项不写「趋势」） */}
             <div className="h-full flex flex-col bg-white dark:bg-[#26262C] rounded-lg border border-gray-200 dark:border-[#3A3A44] shadow-sm dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] p-3 md:p-4">
-              <h2 className="flex shrink-0 items-center text-base md:text-lg font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
+              <h2 className="flex shrink-0 items-center text-xl font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
                 <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
                 {data.rightTitle}
               </h2>
               <div className="w-full aspect-[11.5/6.2] flex items-center justify-center">
                 {trendError ? (
-                  <p className="flex items-center justify-center w-full h-full text-sm md:text-base text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
+                  <p className="flex items-center justify-center w-full h-full text-lg text-gray-500 dark:text-[#9CA3AF]">暂无图表</p>
                 ) : (
                   <img
                     src={data.rightImage}
@@ -162,7 +162,7 @@ export function ComparisonPage() {
                   />
                 )}
               </div>
-              <p className="shrink-0 text-sm md:text-base text-gray-600 dark:text-purple-200/70 mt-auto pt-4">
+              <p className="shrink-0 text-base md:text-lg text-gray-600 dark:text-purple-200/70 mt-auto pt-4">
                 {data.rightDesc}
               </p>
             </div>
@@ -170,18 +170,18 @@ export function ComparisonPage() {
 
           {/* 底部结论区 */}
           <div className="mt-6 bg-white dark:bg-[#26262C] rounded-lg border border-gray-200 dark:border-[#3A3A44] shadow-sm dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] p-3 md:p-4">
-            <h2 className="flex items-center text-base md:text-lg font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
+            <h2 className="flex items-center text-xl font-semibold text-gray-900 dark:text-[#E2E8F0] mb-3">
               <span className="w-1 h-5 bg-gradient-to-b from-cyan-500 to-purple-500 rounded-full inline-block mr-2" />
               核心数据洞察
             </h2>
             <div className="mb-3 w-full h-0.5 bg-gradient-to-r from-cyan-500 via-purple-500 to-sky-500 rounded-full" />
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {data.insights.map((insight, index) => (
                 <li key={`${selectedKey}-${index}`} className="flex items-start gap-2">
-                  <span className="shrink-0 w-5 h-5 mt-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-[#B084DC] text-xs font-medium flex items-center justify-center">
+                  <span className="shrink-0 w-7 h-7 mt-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-[#B084DC] text-base font-medium flex items-center justify-center">
                     {index + 1}
                   </span>
-                  <span className="text-sm md:text-base text-gray-600 dark:text-purple-200/70 leading-relaxed">
+                  <span className="text-base md:text-lg text-gray-600 dark:text-purple-200/70 leading-8">
                     {insight}
                   </span>
                 </li>

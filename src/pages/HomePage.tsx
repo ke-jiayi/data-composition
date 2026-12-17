@@ -296,30 +296,30 @@ export function HomePage() {
       <section className="max-w-6xl mx-auto mb-4">
         <div className="rounded-[2px] border border-border bg-surface px-4 py-3 md:px-6 md:py-3.5">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 md:gap-x-4">
-            <p className="text-sm md:text-lg text-text-secondary">{PROFILE.title}</p>
+            <p className="text-base md:text-lg text-text-secondary">{PROFILE.title}</p>
             <div className="flex flex-wrap items-center gap-2 md:gap-2.5">
               <Link
                 to="/comparison"
-                className="inline-flex h-9 md:h-10 items-center rounded-[2px] border border-accent-line bg-accent-soft px-4 text-sm font-medium text-accent transition-colors hover:bg-accent/15"
+                className="inline-flex h-10 md:h-11 items-center rounded-[2px] border border-accent-line bg-accent-soft px-4 text-[15px] font-medium text-accent transition-colors hover:bg-accent/15"
               >
                 直接看对比分析
               </Link>
-              <a href={MAIL_HREF} className="inline-flex h-9 md:h-10 items-center rounded-[2px] border border-border px-4 text-sm text-text-secondary transition-colors hover:border-border-strong hover:text-text">
+              <a href={MAIL_HREF} className="inline-flex h-10 md:h-11 items-center rounded-[2px] border border-border px-4 text-[15px] text-text-secondary transition-colors hover:border-border-strong hover:text-text">
                 邮箱联系
               </a>
-              <span className="self-center text-xs md:text-sm text-text select-all">或直接复制：{PROFILE.email}</span>
+              <span className="self-center text-sm md:text-[15px] text-text select-all">或直接复制：{PROFILE.email}</span>
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 md:h-10 items-center rounded-[2px] border border-border px-4 text-sm text-text-secondary transition-colors hover:border-border-strong hover:text-text"
+                className="inline-flex h-10 md:h-11 items-center rounded-[2px] border border-border px-4 text-[15px] text-text-secondary transition-colors hover:border-border-strong hover:text-text"
               >
                 GitHub
               </a>
             </div>
             <Link
               to="/"
-              className="ml-auto inline-flex items-center rounded-[2px] border border-border px-3.5 py-1.5 md:px-4 md:py-2 text-sm md:text-base text-accent transition-colors hover:border-border-strong whitespace-nowrap"
+              className="ml-auto inline-flex items-center rounded-[2px] border border-border px-3.5 py-1.5 md:px-4 md:py-2 text-[15px] md:text-base text-accent transition-colors hover:border-border-strong whitespace-nowrap"
             >
               ← 返回封面
             </Link>
@@ -337,34 +337,34 @@ export function HomePage() {
             to="/comparison"
             className="group flex flex-col rounded-[2px] border border-border bg-surface p-4 transition-colors hover:border-border-strong"
           >
-            <span className="self-start rounded-[2px] border border-border px-2 py-0.5 text-[11px] uppercase tracking-[0.08em] text-text-muted">对比分析</span>
-            <h3 className="mt-2.5 text-base font-semibold text-text group-hover:text-accent">城乡 CPI 对比分析</h3>
-            <p className="mt-1.5 flex-1 text-sm font-medium text-text-secondary">
+            <span className="self-start rounded-[2px] border border-border px-2 py-0.5 text-xs uppercase tracking-[0.08em] text-text-muted">对比分析</span>
+            <h3 className="mt-2.5 text-lg font-semibold text-text group-hover:text-accent">城乡 CPI 对比分析</h3>
+            <p className="mt-1.5 flex-1 text-[15px] font-medium text-text-secondary">
               城市与农村 CPI 按分类逐项对比。
             </p>
-            <p className="mt-3 text-xs text-accent">查看详情 →</p>
+            <p className="mt-3 text-sm text-accent">查看详情 →</p>
           </Link>
           <Link
             to="/projects"
             className="group flex flex-col rounded-[2px] border border-border bg-surface p-4 transition-colors hover:border-border-strong"
           >
-            <span className="self-start rounded-[2px] border border-border px-2 py-0.5 text-[11px] uppercase tracking-[0.08em] text-text-muted">数据集</span>
-            <h3 className="mt-2.5 text-base font-semibold text-text group-hover:text-accent">城市 / 农村 CPI 数据集</h3>
-            <p className="mt-1.5 flex-1 text-sm font-medium text-text-secondary">
+            <span className="self-start rounded-[2px] border border-border px-2 py-0.5 text-xs uppercase tracking-[0.08em] text-text-muted">数据集</span>
+            <h3 className="mt-2.5 text-lg font-semibold text-text group-hover:text-accent">城市 / 农村 CPI 数据集</h3>
+            <p className="mt-1.5 flex-1 text-[15px] font-medium text-text-secondary">
               把 10 组城乡 CPI 月度数据整理成可用长表。
             </p>
-            <p className="mt-3 text-xs text-accent">查看详情 →</p>
+            <p className="mt-3 text-sm text-accent">查看详情 →</p>
           </Link>
           <Link
             to={featuredHref}
             className="group flex flex-col rounded-[2px] border border-border bg-surface p-4 transition-colors hover:border-border-strong"
           >
-            <span className="self-start rounded-[2px] border border-border px-2 py-0.5 text-[11px] uppercase tracking-[0.08em] text-text-muted">数据处理</span>
-            <h3 className="mt-2.5 text-base font-semibold text-text group-hover:text-accent">Python 清洗与可视化</h3>
-            <p className="mt-1.5 flex-1 text-sm font-medium text-text-secondary">
+            <span className="self-start rounded-[2px] border border-border px-2 py-0.5 text-xs uppercase tracking-[0.08em] text-text-muted">数据处理</span>
+            <h3 className="mt-2.5 text-lg font-semibold text-text group-hover:text-accent">Python 清洗与可视化</h3>
+            <p className="mt-1.5 flex-1 text-[15px] font-medium text-text-secondary">
               从原始宽表到可复现的图表脚本。
             </p>
-            <p className="mt-3 text-xs text-accent">查看详情 →</p>
+            <p className="mt-3 text-sm text-accent">查看详情 →</p>
           </Link>
         </div>
       </section>
@@ -373,28 +373,28 @@ export function HomePage() {
       <section id="datasets">
         <div className="max-w-6xl mx-auto">
           <div className="mb-2">
-            <p className="text-xs md:text-sm text-text-muted">以下是支撑案例的原始数据集，可点开查看明细。</p>
+            <p className="text-sm md:text-base text-text-muted">以下是支撑案例的原始数据集，可点开查看明细。</p>
           </div>
           {/* 主内容卡片容器 */}
           <div className="rounded-[2px] border border-border bg-surface p-4 md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div>
-                <h2 className="text-[15px] md:text-base font-semibold text-text flex items-center gap-2">
+                <h2 className="text-lg font-semibold text-text flex items-center gap-2">
                   <span className="inline-block w-[2px] h-5 bg-accent" />
                   我的数据
                 </h2>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
-                  <p className="font-mono text-xs text-text-muted">已导入 {datasets.length} 个数据集</p>
+                  <p className="font-mono text-sm text-text-muted">已导入 {datasets.length} 个数据集</p>
                   <button
                     type="button"
                     onClick={handleRestorePreset}
                     disabled={restoreState === 'running' || dbLoading}
                     title="重新灌入 10 个演示数据集到「城市」「农村」文件夹"
-                    className="inline-flex h-6 items-center rounded-[2px] border border-border px-2 text-[11px] text-text-secondary transition-colors hover:border-border-strong hover:text-accent disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="inline-flex h-7 items-center rounded-[2px] border border-border px-2 text-sm text-text-secondary transition-colors hover:border-border-strong hover:text-accent disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {restoreState === 'running' ? '恢复中...' : '恢复演示数据'}
                   </button>
-                  {restoreState === 'done' && <span className="text-[11px] text-success">✓ 已恢复</span>}
+                  {restoreState === 'done' && <span className="text-sm text-success">✓ 已恢复</span>}
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4 w-full max-w-sm sm:ml-auto">
@@ -444,34 +444,34 @@ export function HomePage() {
           {/* 统计卡片 */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-3 mb-3">
             <div className="rounded-[2px] border border-border bg-surface-2 p-3 transition-colors">
-              <p className="text-[11px] uppercase tracking-[0.08em] text-text-muted mb-1">总 数 据 集</p>
-              <p className="font-mono tabular-nums text-lg font-semibold text-text">
+              <p className="text-sm uppercase tracking-[0.08em] text-text-muted mb-1">总 数 据 集</p>
+              <p className="font-mono tabular-nums text-xl font-semibold text-text">
                 {formatNumber(datasets.length)}
-                <span className="ml-2 text-xs font-normal text-text-muted">个</span>
+                <span className="ml-2 text-sm font-normal text-text-muted">个</span>
               </p>
             </div>
             <div className="rounded-[2px] border border-border bg-surface-2 p-3 transition-colors">
-              <p className="text-[11px] uppercase tracking-[0.08em] text-text-muted mb-1">总 数 据 行</p>
-              <p className="font-mono tabular-nums text-lg font-semibold text-text">
+              <p className="text-sm uppercase tracking-[0.08em] text-text-muted mb-1">总 数 据 行</p>
+              <p className="font-mono tabular-nums text-xl font-semibold text-text">
                 {formatNumber(datasets.reduce((sum, d) => sum + d.rowCount, 0))}
-                <span className="ml-2 text-xs font-normal text-text-muted">行</span>
+                <span className="ml-2 text-sm font-normal text-text-muted">行</span>
               </p>
             </div>
             <div className="rounded-[2px] border border-border bg-surface-2 p-3 transition-colors">
-              <p className="text-[11px] uppercase tracking-[0.08em] text-text-muted mb-1">对 比 案 例</p>
-              <p className="font-mono tabular-nums text-lg font-semibold text-text">
+              <p className="text-sm uppercase tracking-[0.08em] text-text-muted mb-1">对 比 案 例</p>
+              <p className="font-mono tabular-nums text-xl font-semibold text-text">
                 4
-                <span className="ml-2 text-xs font-normal text-text-muted">组</span>
+                <span className="ml-2 text-sm font-normal text-text-muted">组</span>
               </p>
             </div>
           </div>
 
-          <p className="mb-3 text-[11px] md:text-xs leading-relaxed text-text-muted">
+          <p className="mb-3 text-sm leading-relaxed text-text-muted">
             新建的文件夹只保存在当前浏览器。
           </p>
 
           {/* 面包屑导航 */}
-          <div className="mb-2 flex items-center gap-2 text-sm">
+          <div className="mb-2 flex items-center gap-2 text-base">
             <button
               onClick={() => { setCurrentFolderId(null); setSearchQuery(''); }}
               className={`px-2 py-1 rounded-[2px] transition-colors ${currentFolderId === null ? 'text-accent font-medium' : 'text-text-secondary hover:text-accent'}`}
@@ -495,7 +495,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => { setCurrentFolderId(null); setSearchQuery(''); }}
-                  className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-[2px] border border-border text-accent hover:border-border-strong transition-colors"
+                  className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-[15px] font-medium rounded-[2px] border border-border text-accent hover:border-border-strong transition-colors"
                 >
                   <i className="ri-arrow-go-back-line text-base" aria-hidden="true"></i>
                   返回首页
@@ -507,7 +507,7 @@ export function HomePage() {
           {/* 文件夹卡片网格（仅根目录显示） */}
           {currentFolderId === null && folders.length > 0 && (
             <div className="mb-3">
-              <h3 className="text-[11px] uppercase tracking-[0.08em] text-text-muted mb-2 flex items-center gap-2">
+              <h3 className="text-sm uppercase tracking-[0.08em] text-text-muted mb-2 flex items-center gap-2">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                 </svg>
@@ -549,8 +549,8 @@ export function HomePage() {
                   >
                     <span className="text-2xl">📁</span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-text group-hover:text-accent truncate">{folder.name}</p>
-                      <p className="text-xs text-text-muted font-mono tabular-nums">{datasets.filter(d => d.folderId === folder.id).length} 个数据集</p>
+                      <p className="text-base font-medium text-text group-hover:text-accent truncate">{folder.name}</p>
+                      <p className="text-sm text-text-muted font-mono tabular-nums">{datasets.filter(d => d.folderId === folder.id).length} 个数据集</p>
                     </div>
                     {/* 重命名按钮 */}
                     <button
@@ -582,7 +582,7 @@ export function HomePage() {
 
           {/* 根目录下"未分类"标题 */}
           {currentFolderId === null && (
-            <h3 className="text-[11px] uppercase tracking-[0.08em] text-text-muted mb-2 flex items-center gap-2">
+            <h3 className="text-sm uppercase tracking-[0.08em] text-text-muted mb-2 flex items-center gap-2">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
               </svg>
@@ -606,7 +606,7 @@ export function HomePage() {
                 placeholder="搜索数据集名称或文件名..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-2 bg-surface-2 border border-border rounded-[2px] focus:outline-none focus:border-accent-line focus:ring-2 focus:ring-accent/20 text-text placeholder-text-muted transition-colors text-sm"
+                className="w-full pl-12 pr-4 py-2 bg-surface-2 border border-border rounded-[2px] focus:outline-none focus:border-accent-line focus:ring-2 focus:ring-accent/20 text-text placeholder-text-muted transition-colors text-base"
               />
             </div>
           </div>
@@ -650,7 +650,7 @@ export function HomePage() {
                       className="absolute top-0 left-0 right-0 h-px bg-accent opacity-0 group-hover:opacity-100 transition-opacity"
                     />
                     <div className="flex items-start justify-between gap-2 mb-2">
-                      <h3 className="text-base font-semibold text-text group-hover:text-accent line-clamp-1 min-w-0">
+                      <h3 className="text-lg font-semibold text-text group-hover:text-accent line-clamp-1 min-w-0">
                         {dataset.name}
                       </h3>
                       <div className="relative flex items-center gap-2 shrink-0">
@@ -696,7 +696,7 @@ export function HomePage() {
                           </svg>
                         </button>
                         <span
-                          className={`shrink-0 text-xs px-2 py-0.5 rounded-[2px] font-medium ${dataset.fileType === 'csv' ? 'bg-accent-soft text-accent' : 'bg-surface-2 text-text-secondary'}`}
+                          className={`shrink-0 text-[13px] px-2 py-0.5 rounded-[2px] font-medium ${dataset.fileType === 'csv' ? 'bg-accent-soft text-accent' : 'bg-surface-2 text-text-secondary'}`}
                         >
                           {dataset.fileType.toUpperCase()}
                         </span>
@@ -728,13 +728,13 @@ export function HomePage() {
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-sm text-text-secondary flex items-center gap-1.5">
+                      <p className="text-base text-text-secondary flex items-center gap-1.5">
                         <svg className="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
                         </svg>
                         <span className="font-mono tabular-nums">{formatNumber(dataset.rowCount)}</span> 行数据
                       </p>
-                      <p className="text-xs text-text-muted flex items-center gap-1.5">
+                      <p className="text-[13px] text-text-muted flex items-center gap-1.5">
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
@@ -742,7 +742,7 @@ export function HomePage() {
                       </p>
                     </div>
                     {/* 卡片底部箭头指示 */}
-                    <div className="mt-3 pt-2 border-t border-border flex items-center justify-between text-xs text-text-muted group-hover:text-accent transition-colors">
+                    <div className="mt-3 pt-2 border-t border-border flex items-center justify-between text-sm text-text-muted group-hover:text-accent transition-colors">
                       <span>查看详情</span>
                       <svg
                         className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
@@ -766,7 +766,7 @@ export function HomePage() {
             <div className="text-center py-16 bg-surface-2 rounded-[2px] border border-dashed border-border">
               <div className="text-text-muted text-6xl mb-4">📁</div>
               <p className="text-text text-lg mb-2 font-medium">暂无数据集</p>
-              <p className="text-text-muted text-sm mb-6">开始导入你第一个数据作品吧</p>
+              <p className="text-text-muted text-base mb-6">开始导入你第一个数据作品吧</p>
               <button
                 onClick={handleImport}
                 disabled={isImporting || dbLoading}
