@@ -292,17 +292,10 @@ export function HomePage() {
     <Layout>
       {/* ============ 作品集首屏 ============ */}
       <section className="max-w-6xl mx-auto mb-4">
-        <div className="relative overflow-hidden rounded-[2px] border border-border bg-surface px-5 py-4 md:px-10 md:py-6">
-          <div className="relative">
-            <Link
-              to="/"
-              className="absolute right-0 top-0 inline-flex items-center rounded-[2px] border border-border px-3.5 py-1.5 md:px-4 md:py-2 text-sm md:text-base text-text-secondary transition-colors hover:border-border-strong hover:text-text"
-            >
-              ← 返回封面
-            </Link>
-            <h1 className="text-2xl md:text-4xl font-bold text-text pr-32">{PROFILE.name}</h1>
-            <p className="mt-1.5 text-sm md:text-lg text-text-secondary">{PROFILE.title}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-2.5">
+        <div className="rounded-[2px] border border-border bg-surface px-4 py-3 md:px-6 md:py-3.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 md:gap-x-4">
+            <p className="text-sm md:text-lg text-text-secondary">{PROFILE.title}</p>
+            <div className="flex flex-wrap items-center gap-2 md:gap-2.5">
               <Link
                 to="/comparison"
                 className="inline-flex h-9 md:h-10 items-center rounded-[2px] border border-accent-line bg-accent-soft px-4 text-sm font-medium text-accent transition-colors hover:bg-accent/15"
@@ -321,6 +314,12 @@ export function HomePage() {
                 GitHub
               </a>
             </div>
+            <Link
+              to="/"
+              className="ml-auto inline-flex items-center rounded-[2px] border border-border px-3.5 py-1.5 md:px-4 md:py-2 text-sm md:text-base text-text-secondary transition-colors hover:border-border-strong hover:text-text whitespace-nowrap"
+            >
+              ← 返回封面
+            </Link>
           </div>
         </div>
       </section>
