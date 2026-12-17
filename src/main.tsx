@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import 'remixicon/fonts/remixicon.css';
 import App from './App.tsx'
-import { seedIfEmpty } from './utils/db'
+import { seedPresetData } from './utils/db'
 
 // Initialize theme before render to prevent flash
 const storedTheme = localStorage.getItem('theme') || 'dark';
@@ -22,8 +22,9 @@ function bootstrap() {
       <App />
     </StrictMode>,
   )
-  // 种子数据完成后广播事件，通知页面刷新列表
-  seedIfEmpty().then(() => {
+  // 演示数据预置完成后广播事件，通知页面刷新列表
+  seedPresetData().then((seeded) => {
+    if (!seeded) return;
     (window as unknown as { __portfolioSeeded?: boolean }).__portfolioSeeded = true;
     window.dispatchEvent(new Event('portfolio:seeded'));
   }).catch(() => {});

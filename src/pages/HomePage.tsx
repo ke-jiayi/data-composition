@@ -27,13 +27,14 @@ const PROFILE = {
 };
 
 export function HomePage() {
-  const { isLoading: dbLoading, createDataset, saveData, getAllDatasets, deleteDataset, getAllFolders, createFolder, updateFolderName, deleteFolder, updateDataset, reorderFolders, reorderDatasets } = useDB();
+  const { isLoading: dbLoading, createDataset, saveData, getAllDatasets, deleteDataset, getAllFolders, createFolder, updateFolderName, deleteFolder, updateDataset, reorderFolders, reorderDatasets, seedPresetData } = useDB();
   const [datasets, setDatasets] = useState<Dataset[]>([]);
   const [folders, setFolders] = useState<Folder[]>([]);
   const [currentFolderId, setCurrentFolderId] = useState<string | null>(null);
   const [isImporting, setIsImporting] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const [importSuccess, setImportSuccess] = useState(false);
+  const [restoreState, setRestoreState] = useState<'idle' | 'running' | 'done'>('idle');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [deleteTarget, setDeleteTarget] = useState<Dataset | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -108,6 +109,22 @@ export function HomePage() {
       setDatasets(allDatasets);
     } catch (error) {
       console.error('加载数据集失败:', error);
+    }
+  };
+
+  // 恢复演示数据：按固定 id 重新灌入预置文件夹与数据集
+  const handleRestorePreset = async () => {
+    if (restoreState === 'running') return;
+    setRestoreState('running');
+    try {
+      await seedPresetData({ force: true });
+      await loadFolders();
+      await loadDatasets();
+      setRestoreState('done');
+      setTimeout(() => setRestoreState('idle'), 3000);
+    } catch (error) {
+      console.error('恢复演示数据失败:', error);
+      setRestoreState('idle');
     }
   };
 
@@ -364,7 +381,19 @@ export function HomePage() {
                   <span className="inline-block w-[2px] h-5 bg-accent" />
                   我的数据
                 </h2>
-                <p className="mt-1 font-mono text-xs text-text-muted">已导入 {datasets.length} 个数据集</p>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <p className="font-mono text-xs text-text-muted">已导入 {datasets.length} 个数据集</p>
+                  <button
+                    type="button"
+                    onClick={handleRestorePreset}
+                    disabled={restoreState === 'running' || dbLoading}
+                    title="重新灌入 10 个演示数据集到「城市」「农村」文件夹"
+                    className="inline-flex h-6 items-center rounded-[2px] border border-border px-2 text-[11px] text-text-secondary transition-colors hover:border-border-strong hover:text-accent disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {restoreState === 'running' ? '恢复中...' : '恢复演示数据'}
+                  </button>
+                  {restoreState === 'done' && <span className="text-[11px] text-success">✓ 已恢复</span>}
+                </div>
               </div>
               <div className="grid grid-cols-2 gap-4 w-full max-w-sm sm:ml-auto">
                 <Link

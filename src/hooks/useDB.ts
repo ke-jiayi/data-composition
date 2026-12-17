@@ -24,6 +24,7 @@ import {
   reorderFolders,
   reorderDatasets,
   getDatasetsByFolderId,
+  seedPresetData,
 } from '../utils/db';
 
 type DatabaseOperation = (...args: never[]) => Promise<unknown>;
@@ -65,6 +66,9 @@ interface UseDBReturn {
 
   // 其他
   isDBEmpty: () => Promise<boolean>;
+
+  // 演示数据预置
+  seedPresetData: (options?: { force?: boolean }) => Promise<boolean>;
 }
 
 export function useDB(): UseDBReturn {
@@ -130,5 +134,8 @@ export function useDB(): UseDBReturn {
 
     // 其他
     isDBEmpty: wrapOperation(isDBEmpty),
+
+    // 演示数据预置
+    seedPresetData: wrapOperation(seedPresetData),
   };
 }
