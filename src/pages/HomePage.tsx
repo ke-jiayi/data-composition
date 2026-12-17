@@ -316,7 +316,7 @@ export function HomePage() {
             </div>
             <Link
               to="/"
-              className="ml-auto inline-flex items-center rounded-[2px] border border-border px-3.5 py-1.5 md:px-4 md:py-2 text-sm md:text-base text-text-secondary transition-colors hover:border-border-strong hover:text-text whitespace-nowrap"
+              className="ml-auto inline-flex items-center rounded-[2px] border border-border px-3.5 py-1.5 md:px-4 md:py-2 text-sm md:text-base text-accent transition-colors hover:border-border-strong whitespace-nowrap"
             >
               ← 返回封面
             </Link>
@@ -492,7 +492,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => { setCurrentFolderId(null); setSearchQuery(''); }}
-                  className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-[2px] border border-border text-text-secondary hover:border-border-strong hover:text-text transition-colors"
+                  className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-[2px] border border-border text-accent hover:border-border-strong transition-colors"
                 >
                   <i className="ri-arrow-go-back-line text-base" aria-hidden="true"></i>
                   返回首页

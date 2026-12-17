@@ -35,9 +35,18 @@ export function ProjectListPage() {
   return (
     <Layout>
       <div className="max-w-5xl mx-auto">
-        <div className="mb-4">
-          <h1 className="text-lg font-bold text-cyan-300 drop-shadow-[0_0_15px_rgba(34,211,238,0.4)]">项目列表</h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-purple-200/60">已导入 {datasets.length} 个数据集</p>
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h1 className="text-lg font-bold text-cyan-300 drop-shadow-[0_0_15px_rgba(34,211,238,0.4)]">项目列表</h1>
+            <p className="mt-1 text-sm text-gray-500 dark:text-purple-200/60">已导入 {datasets.length} 个数据集</p>
+          </div>
+          <Link
+            to="/home"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-border px-3.5 py-1.5 text-sm font-medium text-accent transition-colors hover:border-border-strong whitespace-nowrap"
+          >
+            <i className="ri-arrow-go-back-line text-base" aria-hidden="true"></i>
+            返回首页
+          </Link>
         </div>
 
         {datasets.length > 0 ? (
