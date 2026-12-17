@@ -22,6 +22,8 @@ export function Layout({ children }: LayoutProps) {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (target?.closest('[data-nav-toggle]')) return;
       if (sidebarRef.current && !sidebarRef.current.contains(event.target as Node)) {
         setIsSidebarOpen(false);
       }
@@ -40,7 +42,7 @@ export function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-bg overflow-x-clip">
       {/* Header */}
-      <Header onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
+      <Header onToggleSidebar={() => setIsSidebarOpen(prev => !prev)} />
 
       {/* Sidebar */}
       <aside

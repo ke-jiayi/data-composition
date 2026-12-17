@@ -21,6 +21,7 @@ export function Header({ onToggleSidebar }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
         <div className="flex items-center justify-between gap-3 h-full py-2.5">
           <button
+            data-nav-toggle
             onClick={onToggleSidebar}
             className="flex min-w-0 items-center gap-2.5 text-text-secondary hover:text-accent transition-colors"
             aria-label="Toggle sidebar"
