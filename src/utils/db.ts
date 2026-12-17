@@ -470,16 +470,17 @@ export async function seedPresetData(options: { force?: boolean } = {}): Promise
 
   try {
     const db = await initDB();
+    const existing = await db.getAll('datasets');
 
-    if (!force) {
+    // 本地库为空时始终灌入，避免清空 IndexedDB 后因标记残留而永久空白
+    if (!force && existing.length > 0) {
       if (localStorage.getItem(PRESET_SEED_KEY)) {
         localStorage.removeItem(PRESET_SEED_LEGACY_KEY);
         return false;
       }
 
-      const existing = await db.getAll('datasets');
       const hasLegacy = existing.some(isLegacyPresetDataset);
-      if (existing.length > 0 && !hasLegacy) {
+      if (!hasLegacy) {
         localStorage.setItem(PRESET_SEED_KEY, '1');
         localStorage.removeItem(PRESET_SEED_LEGACY_KEY);
         return false;
