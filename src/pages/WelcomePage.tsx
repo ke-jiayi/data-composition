@@ -7,8 +7,8 @@ export function WelcomePage() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const colors = {
-    welcomeDrawFill: isDark ? '#FFFFFF' : '#334155',
-    welcomeStroke:  isDark ? '#6C3B9A' : '#475569',
+    welcomeDrawFill: isDark ? '#FFFFFF' : '#1E293B',
+    welcomeStroke:  isDark ? '#6C3B9A' : '#334155',
     welcomeDropShadow: isDark
       ? 'drop-shadow(0 0 8px rgba(107,197,232,0.25))'
       : 'drop-shadow(0 1px 1px rgba(15,23,42,0.10))',
@@ -21,24 +21,24 @@ export function WelcomePage() {
       : '0 0 6px rgba(30,58,95,0.25)',
     gridLineStroke:  isDark ? '#7B4B9E' : '#CBD5E1',
     gridLineOpacity: isDark ? 0.08 : 0,
-    // 深色：冰蓝 → 暗紫 渐变实线 + 三角光标；浅色：冷蓝/钢蓝实线，退到背景层
-    lineGradStart: isDark ? '#6BC5E8' : '#0369A1',
-    lineGradEnd:   isDark ? '#7B4B9E' : '#64748B',
-    lineOpacity:   isDark ? 1 : 0.6,
-    lineWidth:     isDark ? 4 : 2.75,
+    // 深色：冰蓝 → 暗紫 渐变实线 + 三角光标；浅色：晴空蓝 → 冰青鲜亮实线
+    lineGradStart: isDark ? '#6BC5E8' : '#0284C7',
+    lineGradEnd:   isDark ? '#7B4B9E' : '#38BDF8',
+    lineOpacity:   isDark ? 1 : 0.9,
+    lineWidth:     4,
     trackWidth:    isDark ? 2 : 1.5,
-    trackStroke:   isDark ? 'rgba(100,116,139,0.30)' : '#E2E8F0',
-    heroFill: isDark ? '#E8FDFF' : '#0369A1',
+    trackStroke:   isDark ? 'rgba(100,116,139,0.30)' : '#CBD5E1',
+    heroFill: isDark ? '#E8FDFF' : '#0EA5E9',
     heroGlow: isDark
       ? 'drop-shadow(0 0 6px rgba(95,251,241,0.95)) drop-shadow(0 0 14px rgba(95,251,241,0.6))'
-      : 'drop-shadow(0 1px 2px rgba(15,23,42,0.20))',
+      : 'drop-shadow(0 0 4px rgba(14,165,233,0.35))',
     heroGlowBurst: isDark
       ? 'drop-shadow(0 0 9px rgba(95,251,241,1)) drop-shadow(0 0 21px rgba(95,251,241,0.8))'
-      : 'drop-shadow(0 1px 2px rgba(15,23,42,0.20))',
-    tailStroke: isDark ? '#5FFBF1' : '#0369A1',
+      : 'drop-shadow(0 0 2px rgba(255,255,255,0.9)) drop-shadow(0 0 5px rgba(56,189,248,0.6))',
+    tailStroke: isDark ? '#5FFBF1' : '#38BDF8',
     tailGlow: isDark
       ? 'drop-shadow(0 0 6px rgba(95,251,241,0.8))'
-      : 'none',
+      : 'drop-shadow(0 0 3px rgba(56,189,248,0.45))',
     dividerColor: isDark ? '#5BB8D9' : '#94A3B8',
     subtitleColor: isDark ? 'rgba(123,75,158,0.75)' : '#64748B',
   };
@@ -107,7 +107,7 @@ export function WelcomePage() {
     )
     .join('\n          ');
 
-  // 主角光标 + 拖尾：浅色模式收敛为小而干净的实心小三角
+  // 主角光标 + 拖尾：浅色模式放大到深色约 1.5 倍，保证白底上有足够体量
   const cursorTrail = isDark
     ? [
         { size: 24, opacity: 1, delay: 0 },
@@ -116,10 +116,10 @@ export function WelcomePage() {
         { size: 9, opacity: 0.2, delay: 0.54 },
       ]
     : [
-        { size: 14, opacity: 1, delay: 0 },
-        { size: 10, opacity: 0.45, delay: 0.18 },
-        { size: 7, opacity: 0.3, delay: 0.36 },
-        { size: 5, opacity: 0.15, delay: 0.54 },
+        { size: 36, opacity: 1, delay: 0 },
+        { size: 27, opacity: 0.6, delay: 0.18 },
+        { size: 20, opacity: 0.4, delay: 0.36 },
+        { size: 14, opacity: 0.2, delay: 0.54 },
       ];
 
   return (
@@ -209,7 +209,7 @@ export function WelcomePage() {
             animation: 'line-grow 9s linear infinite',
             filter: isDark
               ? 'drop-shadow(0 0 4px rgba(107,197,232,0.55)) drop-shadow(0 0 10px rgba(107,197,232,0.55))'
-              : 'none',
+              : 'drop-shadow(0 0 3px rgba(14,165,233,0.25))',
             transition: 'filter 0.4s ease, opacity 0.4s ease, stroke-width 0.4s ease',
           }}
         />
@@ -217,11 +217,11 @@ export function WelcomePage() {
         <path
           d={linePoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')}
           fill="none"
-          strokeWidth={isDark ? 3 : 2}
+          strokeWidth={3}
           strokeLinecap="round"
           strokeLinejoin="round"
           pathLength={100}
-          opacity={isDark ? 0.85 : 0.6}
+          opacity={isDark ? 0.85 : 0.9}
           style={{
             stroke: colors.tailStroke,
             strokeDasharray: '6 200',
@@ -258,7 +258,16 @@ export function WelcomePage() {
               viewBox="0 0 16 16"
               style={{ display: 'block', opacity: c.opacity, filter: colors.heroGlow, transition: 'filter 0.4s ease, opacity 0.4s ease' }}
             >
-              <polygon points="8,1.2 14.8,12.9 1.2,12.9" style={{ fill: colors.heroFill, transition: 'fill 0.4s ease' }} />
+              <polygon
+                points="8,1.2 14.8,12.9 1.2,12.9"
+                stroke={isDark ? 'none' : '#FFFFFF'}
+                strokeWidth={isDark ? 0 : 1.2}
+                strokeLinejoin="round"
+                style={{ fill: colors.heroFill, transition: 'fill 0.4s ease, stroke 0.4s ease' }}
+              />
+              {!isDark && (
+                <polygon points="8,5 11.4,11.2 4.6,11.2" fill="#FFFFFF" opacity={0.9} />
+              )}
             </svg>
           </span>
         </span>
