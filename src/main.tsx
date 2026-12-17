@@ -6,8 +6,9 @@ import App from './App.tsx'
 import { seedPresetData } from './utils/db'
 
 // Initialize theme before render to prevent flash
-const storedTheme = localStorage.getItem('theme') || 'dark';
-if (storedTheme === 'light') {
+const storedTheme = localStorage.getItem('theme');
+const initialTheme = storedTheme === 'dark' ? 'dark' : 'light';
+if (initialTheme === 'light') {
   document.documentElement.classList.add('light');
   document.documentElement.classList.remove('dark');
 } else {
