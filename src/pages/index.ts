@@ -4,3 +4,4 @@ export { ProjectListPage } from './ProjectListPage';
 export { AboutPage } from './AboutPage';
 export { WelcomePage } from './WelcomePage';
 export { ComparisonPage } from './ComparisonPage';
+export { SqlPage } from './SqlPage';

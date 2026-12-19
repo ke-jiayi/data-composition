@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Layout } from '../components/Layout';
+import { sqlCases } from '../data/sqlCases';
 import { useDB } from '../hooks/useDB';
 import type { Dataset, Folder } from '../utils/db';
 
@@ -332,7 +333,7 @@ export function HomePage() {
         <div className="mb-2.5">
           <h2 className="text-lg md:text-xl font-bold text-text">精选案例</h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-3">
+        <div className={`grid grid-cols-1 ${sqlCases.length > 0 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'} gap-2.5 md:gap-3`}>
           <Link
             to="/comparison"
             className="group flex flex-col rounded-[2px] border border-border bg-surface p-4 transition-colors hover:border-border-strong"
@@ -366,6 +367,19 @@ export function HomePage() {
             </p>
             <p className="mt-3 text-sm text-accent">查看详情 →</p>
           </Link>
+          {sqlCases.length > 0 && (
+            <Link
+              to="/sql"
+              className="group flex flex-col rounded-[2px] border border-border bg-surface p-4 transition-colors hover:border-border-strong"
+            >
+              <span className="self-start rounded-[2px] border border-border px-2 py-0.5 text-xs uppercase tracking-[0.08em] text-text-muted">SQL 查询</span>
+              <h3 className="mt-2.5 text-lg font-semibold text-text group-hover:text-accent">SQL 查询实战</h3>
+              <p className="mt-1.5 flex-1 text-[15px] font-medium text-text-secondary">
+                从业务问题出发，用 SQL 完成查询并给出结论。
+              </p>
+              <p className="mt-3 text-sm text-accent">查看详情 →</p>
+            </Link>
+          )}
         </div>
       </section>
 

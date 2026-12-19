@@ -2,11 +2,13 @@ import { useState, useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Header } from './Header';
+import { sqlCases } from '../data/sqlCases';
 
 const navLinks = [
   { to: '/home', label: '报告目录' },
   { to: '/projects', label: '数据集' },
   { to: '/comparison', label: '对比分析' },
+  ...(sqlCases.length > 0 ? [{ to: '/sql', label: 'SQL 查询实战' }] : []),
   { to: '/about', label: '关于' },
 ];
 

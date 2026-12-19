@@ -20,6 +20,9 @@ const AboutPage = lazy(() =>
 const ComparisonPage = lazy(() =>
   import('./pages/ComparisonPage').then((m) => ({ default: m.ComparisonPage }))
 );
+const SqlPage = lazy(() =>
+  import('./pages/SqlPage').then((m) => ({ default: m.SqlPage }))
+);
 // 导入弹窗只在点击“导入”时才使用
 const ImportModal = lazy(() =>
   import('./components/ImportModal').then((m) => ({ default: m.ImportModal }))
@@ -99,6 +102,8 @@ function AppContent() {
           <Route path="/about" element={<AboutPage />} />
           {/* 对比分析页面 */}
           <Route path="/comparison" element={<ComparisonPage />} />
+          {/* SQL 案例页 */}
+          <Route path="/sql" element={<SqlPage />} />
           {/* 其他路由重定向到首页 */}
           <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
