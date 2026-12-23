@@ -64,7 +64,7 @@ eg:  select max(金额) from sale,不管有几行，都显示一个最大数；
 
 eg: select 地区，max(金额) from sale
 
-&#x20;    group by 地区
+&#x20;     group by 地区
 
 注意：select里的非聚合函数（地区）一定要在group by 里出现；
 
