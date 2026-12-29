@@ -26,7 +26,7 @@ create table (if not exists) 表名（
 
 
 
-insert  into table(列名，列名) values(值，值);
+insert  into 表名(列名，列名) values(值，值);
 
 
 
